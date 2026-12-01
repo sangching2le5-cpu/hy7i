@@ -1,0 +1,1857 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Office English Vocabulary Practice — Units 1–16</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            pastelBlue: {
+              50: '#f0f7ff',
+              100: '#e0effe',
+              200: '#bae0fd',
+              300: '#7cc6fb',
+              400: '#38a8f6',
+              500: '#0e8de7',
+              600: '#026fc5',
+              700: '#03599f',
+              800: '#074c83',
+              900: '#0c406d',
+            },
+            pastelOrange: {
+              50: '#fff8f1',
+              100: '#feecdc',
+              200: '#fcd9bd',
+              300: '#fdba8c',
+              400: '#ff8a4c',
+              500: '#ff5a1f',
+              600: '#d03801',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Custom subtle scrollbars & transitions */
+    * {
+      transition: background-color 0.2s ease, border-color 0.2s ease, color 0.15s ease;
+    }
+    .option-card {
+      transition: all 0.18s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .option-card:active:not(:disabled) {
+      transform: scale(0.99);
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in {
+      animation: fadeIn 0.25s ease-out forwards;
+    }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    .dark ::-webkit-scrollbar-thumb {
+      background: #475569;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-900 dark:text-slate-100 min-h-screen flex flex-col font-sans antialiased selection:bg-pastelBlue-200 selection:text-pastelBlue-900">
+
+  <!-- Top Navigation Bar -->
+  <header class="sticky top-0 z-30 bg-white/90 dark:bg-slate-800/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-700">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <!-- Brand -->
+      <div class="flex items-center gap-3 cursor-pointer" onclick="app.navigate('dashboard')">
+        <div class="w-10 h-10 rounded-xl bg-pastelBlue-100 dark:bg-pastelBlue-900/60 text-pastelBlue-600 dark:text-pastelBlue-300 flex items-center justify-center font-extrabold text-lg shadow-sm border border-pastelBlue-200 dark:border-pastelBlue-700">
+          OE
+        </div>
+        <div>
+          <h1 class="font-bold text-base sm:text-lg tracking-tight text-slate-900 dark:text-white leading-tight">Office English</h1>
+          <p class="text-xs text-slate-500 dark:text-slate-400 hidden sm:block">Contextual Vocabulary Practice · Units 1–16</p>
+        </div>
+      </div>
+
+      <!-- Nav Tabs (Desktop & Tablet) -->
+      <nav class="hidden md:flex items-center bg-slate-100 dark:bg-slate-700/60 p-1 rounded-xl">
+        <button id="nav-dashboard" onclick="app.navigate('dashboard')" class="nav-btn px-3.5 py-1.5 rounded-lg text-sm font-medium transition-all">Dashboard</button>
+        <button id="nav-units" onclick="app.navigate('units')" class="nav-btn px-3.5 py-1.5 rounded-lg text-sm font-medium transition-all">Practice by Unit</button>
+        <button id="nav-all" onclick="app.navigate('all-setup')" class="nav-btn px-3.5 py-1.5 rounded-lg text-sm font-medium transition-all">All Units Test</button>
+        <button id="nav-mistakes" onclick="app.navigate('mistakes')" class="nav-btn px-3.5 py-1.5 rounded-lg text-sm font-medium transition-all flex items-center gap-1.5">
+          Mistakes
+          <span id="nav-mistake-badge" class="px-1.5 py-0.5 text-xs rounded-full bg-pastelOrange-100 text-pastelOrange-600 dark:bg-pastelOrange-500/20 dark:text-pastelOrange-300 font-semibold">0</span>
+        </button>
+        <button id="nav-coverage" onclick="app.navigate('coverage')" class="nav-btn px-3.5 py-1.5 rounded-lg text-sm font-medium transition-all">Coverage</button>
+      </nav>
+
+      <!-- Actions -->
+      <div class="flex items-center gap-2">
+        <button onclick="app.toggleDarkMode()" title="Toggle Dark Mode" class="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-700 dark:hover:bg-slate-600 text-slate-600 dark:text-slate-300">
+          <svg id="icon-sun" class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+          <svg id="icon-moon" class="w-5 h-5 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile / Small Tablet Bottom-Sub Navigation -->
+    <div class="md:hidden flex items-center justify-around border-t border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 px-2 py-1.5 overflow-x-auto">
+      <button onclick="app.navigate('dashboard')" data-mob="dashboard" class="mob-nav-btn px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap">Dashboard</button>
+      <button onclick="app.navigate('units')" data-mob="units" class="mob-nav-btn px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap">By Unit</button>
+      <button onclick="app.navigate('all-setup')" data-mob="all-setup" class="mob-nav-btn px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap">All Units</button>
+      <button onclick="app.navigate('mistakes')" data-mob="mistakes" class="mob-nav-btn px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap flex items-center gap-1">
+        Mistakes <span id="mob-mistake-badge" class="px-1.5 py-0.2 text-[11px] rounded-full bg-pastelOrange-100 text-pastelOrange-600 dark:bg-pastelOrange-500/20 dark:text-pastelOrange-300 font-bold">0</span>
+      </button>
+      <button onclick="app.navigate('coverage')" data-mob="coverage" class="mob-nav-btn px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap">Coverage</button>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main id="app-main" class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+    <!-- Dynamic Views Rendered Here -->
+  </main>
+
+  <!-- Custom Confirm / Alert Modal (Never uses window.alert/confirm) -->
+  <div id="custom-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4">
+    <div class="bg-white dark:bg-slate-800 rounded-2xl max-w-md w-full p-6 shadow-xl border border-slate-200 dark:border-slate-700 animate-fade-in">
+      <h3 id="modal-title" class="text-lg font-bold text-slate-900 dark:text-white mb-2">Confirm Action</h3>
+      <p id="modal-body" class="text-sm text-slate-600 dark:text-slate-300 mb-6 leading-relaxed"></p>
+      <div class="flex justify-end gap-3">
+        <button id="modal-cancel" class="px-4 py-2 rounded-xl text-sm font-medium bg-slate-100 hover:bg-slate-200 dark:bg-slate-700 dark:hover:bg-slate-600 text-slate-700 dark:text-slate-200">Cancel</button>
+        <button id="modal-confirm" class="px-4 py-2 rounded-xl text-sm font-semibold bg-pastelBlue-500 hover:bg-pastelBlue-600 text-white shadow-sm">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2.5 px-4 py-3 rounded-xl bg-slate-800 dark:bg-slate-700 text-white text-sm font-medium shadow-lg animate-fade-in">
+    <span id="toast-msg"></span>
+  </div>
+
+<script>
+/**
+ * ============================================================================
+ * DATA LAYER: 198 CONTEXT-BASED MULTIPLE CHOICE QUESTIONS (UNITS 1 - 16)
+ * Complete dataset with exact question numbers, options, answer keys,
+ * target vocabulary tracking, and concise contextual explanations.
+ * ============================================================================
+ */
+const UNITS_META = [
+  { id: 1, name: "Office Supplies", vi: "Văn phòng phẩm" },
+  { id: 2, name: "Office Furniture", vi: "Nội thất văn phòng" },
+  { id: 3, name: "Office Documents", vi: "Tài liệu văn phòng" },
+  { id: 4, name: "Greeting Visitors", vi: "Đón tiếp khách" },
+  { id: 5, name: "Qualities of a Good Employee", vi: "Phẩm chất nhân viên" },
+  { id: 6, name: "Departments", vi: "Các phòng ban" },
+  { id: 7, name: "Answering the Phone", vi: "Trả lời điện thoại" },
+  { id: 8, name: "Making Appointments", vi: "Đặt lịch hẹn" },
+  { id: 9, name: "Business Letters", vi: "Thư tín thương mại" },
+  { id: 10, name: "Graphs and Charts", vi: "Biểu đồ và đồ thị" },
+  { id: 11, name: "Writing Invitations", vi: "Viết thư mời" },
+  { id: 12, name: "Business Communication", vi: "Giao tiếp doanh nghiệp" },
+  { id: 13, name: "Meetings", vi: "Cuộc họp" },
+  { id: 14, name: "Conference Equipment", vi: "Thiết bị hội nghị" },
+  { id: 15, name: "Company Activities", vi: "Hoạt động công ty" },
+  { id: 16, name: "Administrative Assistant", vi: "Trợ lý hành chính" }
+];
+
+const QUESTIONS_DB = [
+  // UNIT 1 — OFFICE SUPPLIES (1–12 + 195)
+  { id: 1, unit: 1, target: "office supplies", q: "The new employees need pens, folders, paper, and other ______ before they can start working.", options: ["office furniture", "office supplies", "office documents", "office equipment"], ans: 1, exp: "'Office supplies' (văn phòng phẩm) bao gồm bút, bìa hồ sơ, giấy... Các vật dụng tiêu hao nhỏ hàng ngày." },
+  { id: 2, unit: 1, target: "supplies", q: "We don't have enough ______ for tomorrow's presentation, so I need to buy some more.", options: ["supplies", "clients", "retailers", "recipients"], ans: 0, exp: "'Supplies' (vật tư/đồ dùng cần thiết) phù hợp với động từ 'buy some more' để chuẩn bị cho buổi thuyết trình." },
+  { id: 3, unit: 1, target: "pen", q: "Please use a blue ______ to sign the contract. A pencil is not acceptable.", options: ["tape", "folder", "pen", "paperclip"], ans: 2, exp: "Ký hợp đồng cần dùng bút mực xanh ('blue pen'), không dùng bút chì ('pencil')." },
+  { id: 4, unit: 1, target: "tape", q: "The poster keeps falling off the wall. Could you get some ______ to attach it properly?", options: ["correction fluid", "tape", "staples", "folders"], ans: 1, exp: "'Tape' (băng dính) dùng để dán áp phích lên tường. 'Staples' (ghim bấm) chỉ dùng cho giấy." },
+  { id: 5, unit: 1, target: "folder", q: "Please put all the invoices in this blue ______ so we can find them easily.", options: ["folder", "stapler", "paperclip", "pen"], ans: 0, exp: "'Folder' (bìa đựng hồ sơ) dùng để lưu trữ và phân loại hóa đơn ('invoices')." },
+  { id: 6, unit: 1, target: "in charge of", q: "Ms. Brown is ______ the office supplies, so please ask her before ordering anything.", options: ["familiar with", "in charge of", "available for", "interested in"], ans: 1, exp: "'Be in charge of' nghĩa là phụ trách/chịu trách nhiệm quản lý văn phòng phẩm." },
+  { id: 7, unit: 1, target: "staple (v)", q: "The assistant used a machine to ______ the five pages of the report together.", options: ["tape", "order", "staple", "prepare"], ans: 2, exp: "Động từ 'staple' nghĩa là dập ghim các trang báo cáo lại với nhau bằng máy dập ghim." },
+  { id: 8, unit: 1, target: "stapler", q: "The papers are loose. Please use the ______ on the desk to attach them together.", options: ["correction fluid", "stapler", "folder", "tape"], ans: 1, exp: "'Stapler' (cái dập ghim) là dụng cụ đặt trên bàn để ghim chặt các tờ giấy rời." },
+  { id: 9, unit: 1, target: "paperclip", q: "I don't want to staple these documents because I may need to separate them later. I'll use a ______ instead.", options: ["paperclip", "pen", "folder", "stapler"], ans: 0, exp: "'Paperclip' (kẹp giấy) giúp kẹp tạm tài liệu và dễ dàng tháo rời ('separate them later') mà không làm rách giấy." },
+  { id: 10, unit: 1, target: "correction fluid", q: "I made a typing mistake on the printed letter. Could you lend me some ______ to cover it?", options: ["tape", "staples", "correction fluid", "supplies"], ans: 2, exp: "'Correction fluid' (bút xóa nước) dùng để che ('cover') lỗi sai trên văn bản đã in." },
+  { id: 11, unit: 1, target: "office supply store", q: "We need to buy printer paper and envelopes. Is there an ______ near the office?", options: ["law firm", "office supply store", "marketing department", "auditorium"], ans: 1, exp: "'Office supply store' là cửa hàng bán văn phòng phẩm (giấy in, phong bì...)." },
+  { id: 12, unit: 1, target: "order", q: "The office manager called the supplier to ______ 20 boxes of paper and 50 pens.", options: ["order", "greet", "attend", "explain"], ans: 0, exp: "Động từ 'order' (đặt hàng) đi với nhà cung cấp ('supplier') và số lượng hàng hóa." },
+  { id: 195, unit: 1, target: "staple (n)", q: "The documents need to be attached together before they are sent to the manager. Please use a metal ______.", options: ["folder", "staple", "paperclip", "correction fluid"], ans: 1, exp: "'Staple' (danh từ: đinh ghim kim loại) dùng để bấm cố định tài liệu trước khi gửi cho quản lý." },
+
+  // UNIT 2 — OFFICE FURNITURE (13–26)
+  { id: 13, unit: 2, target: "office furniture", q: "The company is moving into a new building and needs desks, chairs, cabinets, and other ______.", options: ["office supplies", "office furniture", "office documents", "conference equipment"], ans: 1, exp: "Bàn, ghế, tủ ('desks, chairs, cabinets') thuộc nhóm 'office furniture' (nội thất văn phòng)." },
+  { id: 14, unit: 2, target: "coat rack", q: "Employees can hang their coats on the ______ near the entrance.", options: ["filing cabinet", "office desk", "coat rack", "reception desk"], ans: 2, exp: "'Coat rack' (giá treo áo khoác) đặt gần lối vào để nhân viên treo áo." },
+  { id: 15, unit: 2, target: "filing cabinet", q: "All the employee records are kept in a locked ______.", options: ["filing cabinet", "office chair", "coat rack", "shelf"], ans: 0, exp: "'Filing cabinet' (tủ đựng hồ sơ có khóa) dùng để bảo quản hồ sơ nhân viên an toàn." },
+  { id: 16, unit: 2, target: "office desk", q: "I need a larger ______ because I have to work with several documents and a computer at the same time.", options: ["reception desk", "office desk", "filing cabinet", "coat rack"], ans: 1, exp: "'Office desk' (bàn làm việc) cần đủ rộng để đặt máy tính và nhiều tài liệu." },
+  { id: 17, unit: 2, target: "reception desk", q: "When visitors arrive, they should report to the ______ to speak with the receptionist.", options: ["office desk", "filing cabinet", "reception desk", "shelf"], ans: 2, exp: "'Reception desk' (quầy lễ tân) là nơi khách đến gặp nhân viên lễ tân ('receptionist')." },
+  { id: 18, unit: 2, target: "shelf", q: "Please put the books on the top ______ so they don't take up space on your desk.", options: ["folder", "shelf", "cabinet", "chair"], ans: 1, exp: "'Top shelf' (ngăn kệ trên cùng) dùng để xếp sách cho gọn bàn làm việc." },
+  { id: 19, unit: 2, target: "shelves", q: "The bookstore has three wooden ______ for displaying dictionaries and reference books.", options: ["shelf", "shelfs", "shelves", "shelve"], ans: 2, exp: "Số nhiều bất quy tắc của 'shelf' là 'shelves' (đi với số lượng 'three')." },
+  { id: 20, unit: 2, target: "office chairs", q: "Employees spend eight hours a day sitting at their desks, so the company bought comfortable ______.", options: ["office chairs", "coat racks", "filing cabinets", "reception desks"], ans: 0, exp: "Ngồi làm việc 8 tiếng/ngày cần có 'office chairs' (ghế văn phòng) thoải mái." },
+  { id: 21, unit: 2, target: "traditional", q: "My grandfather prefers ______ furniture because he likes designs that have been popular for many years.", options: ["modern", "portable", "traditional", "deluxe"], ans: 2, exp: "'Traditional' (truyền thống/cổ điển) mô tả thiết kế đã phổ biến qua nhiều năm." },
+  { id: 22, unit: 2, target: "modern", q: "The company recently renovated its office with glass walls, smart lighting, and minimalist furniture. The new design is very ______.", options: ["traditional", "modern", "familiar", "successful"], ans: 1, exp: "Tường kính, đèn thông minh và nội thất tối giản thể hiện phong cách 'modern' (hiện đại)." },
+  { id: 23, unit: 2, target: "retailer", q: "The company sells its furniture directly to customers through its stores. It is a furniture ______.", options: ["recipient", "retailer", "secretary", "employee"], ans: 1, exp: "'Retailer' (nhà bán lẻ) là đơn vị bán hàng trực tiếp đến người tiêu dùng qua cửa hàng." },
+  { id: 24, unit: 2, target: "a large selection of", q: "Customers can choose from ______ desks, including wooden, metal, and adjustable models.", options: ["a large selection of", "in charge of", "keep track of", "reply by date"], ans: 0, exp: "'A large selection of' nghĩa là nhiều sự lựa chọn đa dạng về mẫu mã." },
+  { id: 25, unit: 2, target: "brand new line", q: "The furniture company is advertising a ______ of office chairs designed for people who work long hours.", options: ["delivery charge", "brand new line", "business letter", "social event"], ans: 1, exp: "'Brand new line' nghĩa là dòng sản phẩm hoàn toàn mới đang được quảng bá." },
+  { id: 26, unit: 2, target: "delivery charge", q: "The price of the desk is $200, but customers must pay an additional $30 ______.", options: ["recruitment fee", "delivery charge", "signature", "purchase order"], ans: 1, exp: "'Delivery charge' là phí giao hàng phát sinh thêm ngoài giá sản phẩm." },
+
+  // UNIT 3 — OFFICE DOCUMENTS (27–39 + 196)
+  { id: 27, unit: 3, target: "document", q: "Please save the contract as a PDF ______ and send it to the manager.", options: ["document", "furniture", "supply", "equipment"], ans: 0, exp: "'PDF document' là tệp tài liệu định dạng PDF." },
+  { id: 28, unit: 3, target: "prepare", q: "The secretary needs to ______ the meeting room before the clients arrive.", options: ["prepare", "adjourn", "relocate", "compete"], ans: 0, exp: "'Prepare' (chuẩn bị) phòng họp trước khi khách hàng tới. ('Adjourn' là hoãn/kết thúc họp)." },
+  { id: 29, unit: 3, target: "fax", q: "Our printer is broken, so we used the office ______ machine to send the signed contract to the supplier.", options: ["laptop", "fax", "projector", "microphone"], ans: 1, exp: "'Fax machine' (máy fax) dùng để gửi bản sao tài liệu qua đường dây điện thoại." },
+  { id: 30, unit: 3, target: "memo", q: "The manager sent a short ______ to all employees reminding them about the new attendance policy.", options: ["receipt", "memo", "cover letter", "purchase order"], ans: 1, exp: "'Memo' (thông báo nội bộ) là văn bản ngắn gửi cho nhân viên trong cùng công ty." },
+  { id: 31, unit: 3, target: "keep track of", q: "The assistant uses a spreadsheet to ______ the company's monthly expenses.", options: ["keep track of", "get fired", "set up", "cut back"], ans: 0, exp: "'Keep track of' nghĩa là theo dõi, ghi chép sát sao chi phí hàng tháng." },
+  { id: 32, unit: 3, target: "receipt", q: "After paying for the office supplies, please ask the shop for a ______.", options: ["memo", "receipt", "brochure", "invitation"], ans: 1, exp: "'Receipt' (hóa đơn/biên lai thanh toán) được nhận sau khi trả tiền mua hàng." },
+  { id: 33, unit: 3, target: "business letter", q: "The company wants to complain about a delayed shipment, so the secretary is writing a formal ______ to the supplier.", options: ["business letter", "visitor's pass", "social event", "flipchart"], ans: 0, exp: "'Business letter' (thư thương mại trang trọng) dùng để giao dịch hoặc khiếu nại với đối tác/nhà cung cấp." },
+  { id: 34, unit: 3, target: "fill out", q: "Before submitting your application, you must ______ the form with your name, address, and contact information.", options: ["fill out", "adjourn", "transfer", "manufacture"], ans: 0, exp: "'Fill out (a form)' nghĩa là điền đầy đủ thông tin vào biểu mẫu." },
+  { id: 35, unit: 3, target: "order form", q: "The purchasing department sent the supplier an ______ requesting 100 office chairs.", options: ["invitation", "order form", "receipt", "memo"], ans: 1, exp: "'Order form' (đơn đặt hàng) dùng để yêu cầu nhà cung cấp giao số lượng hàng hóa cụ thể." },
+  { id: 36, unit: 3, target: "secretary", q: "The director asked his ______ to arrange meetings, prepare reports, and answer emails.", options: ["competitor", "secretary", "retailer", "host"], ans: 1, exp: "'Secretary' (thư ký) là người sắp xếp lịch họp, chuẩn bị báo cáo và trả lời email cho giám đốc." },
+  { id: 37, unit: 3, target: "client", q: "Our company provides accounting services to several small businesses. Each business is our ______.", options: ["client", "employee", "sender", "chairperson"], ans: 0, exp: "'Client' (khách hàng sử dụng dịch vụ chuyên nghiệp như kế toán, luật)." },
+  { id: 38, unit: 3, target: "law firm", q: "She wants to become a lawyer, so she applied for an administrative position at a ______.", options: ["office supply store", "law firm", "retailer", "marketing department"], ans: 1, exp: "'Law firm' là công ty luật — nơi làm việc phù hợp cho người muốn trở thành luật sư." },
+  { id: 39, unit: 3, target: "cover letter", q: "When applying for the job, you should send your CV together with a ______ explaining why you are suitable for the position.", options: ["memo", "cover letter", "receipt", "order form"], ans: 1, exp: "'Cover letter' (thư xin việc) đi kèm CV để giải thích lý do ứng viên phù hợp với vị trí." },
+  { id: 196, unit: 3, target: "fax (v)", q: "The client is overseas, so we cannot send the original contract immediately. Could you ______ the signed document to them?", options: ["prepare", "fax", "staple", "fill out"], ans: 1, exp: "Động từ 'fax' nghĩa là gửi tài liệu đã ký qua máy fax cho khách hàng ở nước ngoài." },
+
+  // UNIT 4 — GREETING VISITORS (40–52)
+  { id: 40, unit: 4, target: "receptionist", q: "When visitors arrive at the hotel, the ______ welcomes them and answers their questions.", options: ["graphic designer", "receptionist", "chairperson", "competitor"], ans: 1, exp: "'Receptionist' (nhân viên lễ tân) đón tiếp khách và giải đáp thắc mắc tại quầy." },
+  { id: 41, unit: 4, target: "greet", q: "When a customer enters the office, employees should smile and ______ them politely.", options: ["greet", "interrupt", "adjourn", "relocate"], ans: 0, exp: "'Greet' nghĩa là chào đón khách hàng một cách lịch sự khi họ bước vào văn phòng." },
+  { id: 42, unit: 4, target: "welcomed", q: "The new employee felt nervous on her first day, but everyone ______ her warmly.", options: ["ordered", "welcomed", "competed", "interrupted"], ans: 1, exp: "'Welcomed' (chào đón nồng nhiệt) giúp nhân viên mới bớt lo lắng trong ngày đầu đi làm." },
+  { id: 43, unit: 4, target: "introduce yourself", q: "At the beginning of the interview, the candidate said, \"Hello, my name is Anna Smith. It's nice to meet you.\" She was trying to ______.", options: ["sign in", "introduce yourself", "leave a message", "make a comparison"], ans: 1, exp: "Nói tên và lời chào đầu buổi phỏng vấn là hành động 'introduce yourself' (tự giới thiệu bản thân)." },
+  { id: 44, unit: 4, target: "introduction", q: "Before the presentation, the manager gave a brief ______ of the new team members.", options: ["introduction", "delivery", "closure", "recruitment"], ans: 0, exp: "'Brief introduction' nghĩa là phần giới thiệu ngắn gọn về các thành viên mới." },
+  { id: 45, unit: 4, target: "explain", q: "The visitor didn't understand where to go, so the receptionist had to ______ the directions clearly.", options: ["compete", "explain", "manufacture", "decline"], ans: 1, exp: "'Explain the directions' nghĩa là giải thích/chỉ dẫn đường đi rõ ràng cho khách." },
+  { id: 46, unit: 4, target: "title", q: "When writing an email to the department manager, you should include the person's job ______ if you know it.", options: ["supply", "title", "figure", "closing"], ans: 1, exp: "'Job title' là chức danh công việc (ví dụ: Department Manager, Director)." },
+  { id: 47, unit: 4, target: "meet", q: "I'm going to ______ the client tomorrow to discuss the new contract.", options: ["meet", "import", "diversify", "staple"], ans: 0, exp: "'Meet the client' nghĩa là gặp gỡ khách hàng để thảo luận hợp đồng." },
+  { id: 48, unit: 4, target: "small talk", q: "While waiting for the meeting to begin, the manager talked about the weather with the guests. They were making ______.", options: ["recruitment", "small talk", "instant messages", "purchase orders"], ans: 1, exp: "'Small talk' là cuộc trò chuyện xã giao nhẹ nhàng (về thời tiết, giao thông...) trước cuộc họp." },
+  { id: 49, unit: 4, target: "sign in", q: "All visitors must ______ at the front desk and provide their names before entering the building.", options: ["sign in", "cut back", "call to order", "seek out"], ans: 0, exp: "'Sign in' là đăng ký thông tin/ký tên vào sổ khách tại quầy lễ tân trước khi vào tòa nhà." },
+  { id: 50, unit: 4, target: "visitor's pass", q: "The receptionist gave me a ______ that I must wear while visiting the office.", options: ["purchase order", "visitor's pass", "cover letter", "receipt"], ans: 1, exp: "'Visitor's pass' là thẻ khách đeo trên người để nhận diện an ninh trong văn phòng." },
+  { id: 51, unit: 4, target: "first impression", q: "Wearing appropriate clothes and speaking politely can help you make a good ______ during a job interview.", options: ["delivery charge", "first impression", "scheduling detail", "purchasing decision"], ans: 1, exp: "'Make a good first impression' nghĩa là tạo ấn tượng ban đầu tốt đẹp." },
+  { id: 52, unit: 4, target: "professional", q: "Employees are expected to dress appropriately, speak politely, and behave in a ______ manner when dealing with customers.", options: ["traditional", "portable", "professional", "stressed"], ans: 2, exp: "'In a professional manner' nghĩa là cư xử một cách chuyên nghiệp với khách hàng." },
+
+  // UNIT 5 — QUALITIES OF A GOOD EMPLOYEE (53–64)
+  { id: 53, unit: 5, target: "qualities", q: "During the interview, the manager asked the candidate about her best personal ______ and weaknesses.", options: ["qualities", "supplies", "arrangements", "figures"], ans: 0, exp: "'Personal qualities' là những phẩm chất cá nhân (điểm mạnh) đối lập với 'weaknesses' (điểm yếu)." },
+  { id: 54, unit: 5, target: "hard-working", q: "John often stays late to finish his work and never complains about difficult tasks. He is very ______.", options: ["hard-working", "familiar", "available", "traditional"], ans: 0, exp: "Làm việc muộn để hoàn thành nhiệm vụ và không phàn nàn thể hiện sự chăm chỉ ('hard-working')." },
+  { id: 55, unit: 5, target: "organized", q: "Lisa always plans her tasks, keeps her desk tidy, and remembers every appointment. She is highly ______.", options: ["successful", "organized", "stressed", "friendly"], ans: 1, exp: "Lên kế hoạch, giữ bàn gọn gàng và nhớ lịch hẹn thể hiện tính ngăn nắp, có tổ chức ('organized')." },
+  { id: 56, unit: 5, target: "efficient", q: "The new software allows employees to finish their work faster and reduces unnecessary steps. It makes the office more ______.", options: ["efficient", "polite", "familiar", "qualified"], ans: 0, exp: "'Efficient' (hiệu quả/năng suất) nghĩa là làm việc nhanh hơn và giảm bớt các bước thừa." },
+  { id: 57, unit: 5, target: "reliable", q: "We need someone who always arrives on time and completes tasks as promised. We need a ______ employee.", options: ["reliable", "modern", "talented", "desirable"], ans: 0, exp: "'Reliable' (đáng tin cậy) là người luôn đúng giờ và hoàn thành công việc đúng cam kết." },
+  { id: 58, unit: 5, target: "successful", q: "After opening three successful branches, the company has become a very ______ business.", options: ["familiar", "successful", "stressed", "polite"], ans: 1, exp: "Mở rộng 3 chi nhánh phát đạt chứng tỏ đó là một doanh nghiệp thành công ('successful')." },
+  { id: 59, unit: 5, target: "qualified", q: "The company requires applicants to have a university degree and two years of experience. Candidates must be ______ for the position.", options: ["friendly", "qualified", "organized", "reliable"], ans: 1, exp: "'Qualified' (đủ tiêu chuẩn/năng lực chuyên môn) đáp ứng yêu cầu bằng cấp và kinh nghiệm." },
+  { id: 60, unit: 5, target: "experience", q: "Although he has no formal training in management, he has gained valuable ______ by working in the industry for ten years.", options: ["experience", "quality", "equipment", "arrangement"], ans: 0, exp: "Làm việc 10 năm trong ngành mang lại 'valuable experience' (kinh nghiệm quý báu)." },
+  { id: 61, unit: 5, target: "friendly", q: "Customers often return to the store because the staff are helpful and ______.", options: ["friendly", "efficient", "qualified", "stressed"], ans: 0, exp: "'Helpful and friendly' (nhiệt tình và thân thiện) khiến khách hàng quay lại cửa hàng." },
+  { id: 62, unit: 5, target: "polite", q: "Even when customers are angry, the receptionist remains calm and ______.", options: ["successful", "polite", "familiar", "organized"], ans: 1, exp: "'Calm and polite' (bình tĩnh và lịch sự) ngay cả khi khách hàng nóng giận." },
+  { id: 63, unit: 5, target: "familiar", q: "I have used this computer program for years, so I am ______ with its features.", options: ["beneficial", "familiar", "reliable", "courteous"], ans: 1, exp: "Cấu trúc 'be familiar with' nghĩa là quen thuộc, nắm rõ các tính năng của phần mềm." },
+  { id: 64, unit: 5, target: "personal assistant", q: "The manager travels frequently and needs someone to organize her schedule, book flights, and prepare documents. She is looking for a ______.", options: ["graphic designer", "personal assistant", "chairperson", "retailer"], ans: 1, exp: "'Personal assistant' (trợ lý cá nhân) hỗ trợ quản lý sắp xếp lịch trình, đặt vé máy bay và chuẩn bị tài liệu." },
+
+  // UNIT 6 — DEPARTMENTS (65–76 + 197)
+  { id: 65, unit: 6, target: "Purchasing department", q: "The company needs more printer paper and pens. The manager asked the ______ to purchase them.", options: ["Marketing department", "Purchasing department", "Sales department", "Human resources department"], ans: 1, exp: "'Purchasing department' (phòng mua hàng/vật tư) chịu trách nhiệm mua sắm văn phòng phẩm cho công ty." },
+  { id: 66, unit: 6, target: "employee", q: "Every ______ must attend the safety training session on Monday.", options: ["employee", "client", "recipient", "competitor"], ans: 0, exp: "'Employee' (nhân viên) là đối tượng bắt buộc tham gia buổi đào tạo an toàn lao động nội bộ." },
+  { id: 67, unit: 6, target: "Marketing department", q: "The company wants to increase brand awareness and advertise its new products. The ______ will develop a campaign.", options: ["Purchasing department", "Sales department", "Marketing department", "Human resources department"], ans: 2, exp: "Quảng bá sản phẩm và tăng nhận diện thương hiệu là nhiệm vụ của 'Marketing department'." },
+  { id: 68, unit: 6, target: "Sales department", q: "Customers who want to place an order should contact the ______.", options: ["Sales department", "Purchasing department", "Human resources department", "Marketing department"], ans: 0, exp: "Khách hàng muốn đặt mua hàng sẽ liên hệ với 'Sales department' (phòng kinh doanh/bán hàng)." },
+  { id: 69, unit: 6, target: "clients", q: "Our accounting firm provides financial advice to small businesses. These businesses are our ______.", options: ["retailers", "clients", "employees", "hosts"], ans: 1, exp: "Các doanh nghiệp nhỏ sử dụng dịch vụ tư vấn tài chính của công ty kế toán được gọi là 'clients'." },
+  { id: 70, unit: 6, target: "inquire", q: "A student called the company to ______ about internship opportunities.", options: ["adjourn", "inquire", "manufacture", "interrupt"], ans: 1, exp: "'Inquire about' nghĩa là hỏi thăm thông tin về cơ hội thực tập." },
+  { id: 71, unit: 6, target: "vacancy", q: "The company is looking for a new receptionist because the previous employee resigned. There is a ______ in the front office.", options: ["brochure", "vacancy", "figure", "arrangement"], ans: 1, exp: "'Vacancy' là vị trí công việc đang trống/cần tuyển người thay thế." },
+  { id: 72, unit: 6, target: "talented", q: "The company chose Maria because she has a natural ability to design attractive advertisements. She is very ______.", options: ["talented", "stressed", "traditional", "familiar"], ans: 0, exp: "Có năng khiếu tự nhiên ('natural ability') trong thiết kế chứng tỏ cô ấy rất tài năng ('talented')." },
+  { id: 73, unit: 6, target: "graphic designer", q: "The advertising company needs someone to create logos, posters, and website designs. It is hiring a ______.", options: ["secretary", "receptionist", "graphic designer", "personal assistant"], ans: 2, exp: "Thiết kế logo, poster và giao diện web là công việc của 'graphic designer' (nhà thiết kế đồ họa)." },
+  { id: 74, unit: 6, target: "recruitment", q: "The HR team is reviewing applications and interviewing candidates. The ______ process is expected to finish next month.", options: ["delivery", "recruitment", "closure", "founding"], ans: 1, exp: "Xem xét hồ sơ và phỏng vấn ứng viên thuộc quy trình tuyển dụng ('recruitment process')." },
+  { id: 75, unit: 6, target: "hire", q: "After interviewing several candidates, the company decided to ______ two new sales representatives.", options: ["hire", "decline", "attach", "relocate"], ans: 0, exp: "'Hire' (tuyển dụng/thuê) nhân viên bán hàng mới sau khi phỏng vấn." },
+  { id: 76, unit: 6, target: "brochure", q: "The hotel gave tourists a small booklet containing information about its rooms, restaurants, and facilities. The booklet was a ______.", options: ["receipt", "memo", "brochure", "purchase order"], ans: 2, exp: "'Brochure' là cuốn sách mỏng/tờ gấp quảng cáo giới thiệu dịch vụ và tiện nghi của khách sạn." },
+  { id: 197, unit: 6, target: "Human resources department", q: "The company needs to recruit new employees, organize training sessions, and manage staff benefits. Which department is responsible for these tasks?", options: ["Marketing department", "Sales department", "Human resources department", "Purchasing department"], ans: 2, exp: "Tuyển dụng, đào tạo và quản lý phúc lợi nhân viên là chức năng của 'Human resources department' (phòng Nhân sự)." },
+
+  // UNIT 7 — ANSWERING THE PHONE (77–88)
+  { id: 77, unit: 7, target: "etiquette", q: "Employees should follow proper telephone ______ when speaking to customers.", options: ["etiquette", "equipment", "experience", "recruitment"], ans: 0, exp: "'Telephone etiquette' là phép lịch sự/quy tắc ứng xử khi giao tiếp qua điện thoại." },
+  { id: 78, unit: 7, target: "stressed", q: "The receptionist has received several complaints and has many urgent tasks. She feels ______.", options: ["successful", "stressed", "friendly", "qualified"], ans: 1, exp: "Nhận nhiều phàn nàn và công việc gấp khiến nhân viên lễ tân cảm thấy căng thẳng ('stressed')." },
+  { id: 79, unit: 7, target: "courteous", q: "\"Good morning, ABC Company. How may I assist you?\" is a ______ way to answer a business call.", options: ["courteous", "traditional", "familiar", "portable"], ans: 0, exp: "'Courteous' (lịch sự, nhã nhặn) mô tả cách chào hỏi chuẩn mực khi nghe điện thoại công ty." },
+  { id: 80, unit: 7, target: "professional", q: "The receptionist speaks clearly, uses appropriate language, and handles complaints calmly. She sounds very ______.", options: ["modern", "professional", "stressed", "desirable"], ans: 1, exp: "Nói năng rõ ràng, ngôn ngữ phù hợp và bình tĩnh xử lý khiếu nại thể hiện tác phong 'professional'." },
+  { id: 81, unit: 7, target: "policy", q: "Employees are not allowed to use personal phones during meetings. This is company ______.", options: ["quality", "policy", "arrangement", "experience"], ans: 1, exp: "'Company policy' là chính sách/quy định của công ty." },
+  { id: 82, unit: 7, target: "rang", q: "The telephone ______ while the receptionist was talking to a visitor.", options: ["announced", "rang", "connected", "transferred"], ans: 1, exp: "'Rang' (quá khứ của 'ring') nghĩa là điện thoại đổ chuông." },
+  { id: 83, unit: 7, target: "caller", q: "\"Hello, I'm calling to ask about your delivery.\" The person speaking is the ______.", options: ["recipient", "caller", "chairperson", "employee"], ans: 1, exp: "'Caller' là người gọi điện thoại đến." },
+  { id: 84, unit: 7, target: "transfer", q: "\"Mr. Brown is in a meeting. Would you like me to ______ your call to his assistant?\"", options: ["transfer", "announce", "prepare", "reschedule"], ans: 0, exp: "'Transfer a call' nghĩa là chuyển cuộc gọi sang máy nhánh của người khác." },
+  { id: 85, unit: 7, target: "announce", q: "The company will ______ the new office opening date on its website tomorrow.", options: ["announce", "staple", "compete", "relocate"], ans: 0, exp: "'Announce' (thông báo chính thức) ngày khai trương văn phòng mới trên website." },
+  { id: 86, unit: 7, target: "connect", q: "\"Please wait a moment while I ______ you to the customer service department.\"", options: ["connect", "hire", "decline", "attach"], ans: 0, exp: "'Connect you to...' nghĩa là kết nối cuộc gọi của bạn với bộ phận chăm sóc khách hàng." },
+  { id: 87, unit: 7, target: "put on hold", q: "\"The manager is busy at the moment. Would you mind being ______ for a few minutes?\"", options: ["called to order", "put on hold", "signed in", "set up"], ans: 1, exp: "'Be put on hold' nghĩa là giữ máy chờ trong vài phút." },
+  { id: 88, unit: 7, target: "leave a message", q: "\"Ms. Taylor is out of the office. Would you like to ______ for her?\"", options: ["transfer a call", "leave a message", "ring a phone", "connect a department"], ans: 1, exp: "'Leave a message' là để lại lời nhắn khi người nhận cuộc gọi vắng mặt." },
+
+  // UNIT 8 — MAKING APPOINTMENTS (89–99)
+  { id: 89, unit: 8, target: "appointment", q: "I have an ______ with the dentist at 3 p.m. tomorrow, so I need to leave work early.", options: ["invitation", "appointment", "introduction", "arrangement"], ans: 1, exp: "'Appointment' là cuộc hẹn đã đặt trước (với nha sĩ, bác sĩ, đối tác)." },
+  { id: 90, unit: 8, target: "arrange", q: "The secretary is contacting the participants to ______ a meeting for next Monday.", options: ["interrupt", "arrange", "decline", "deliver"], ans: 1, exp: "'Arrange a meeting' nghĩa là thu xếp, tổ chức một cuộc họp." },
+  { id: 91, unit: 8, target: "arrangements", q: "We have made all the necessary ______ for the business trip, including hotel accommodation and transportation.", options: ["arrangements", "appointments", "experiences", "qualities"], ans: 0, exp: "'Make arrangements' là sự chuẩn bị, thu xếp hậu cần (khách sạn, đi lại) cho chuyến công tác." },
+  { id: 92, unit: 8, target: "book", q: "I'd like to ______ a table for four at 7 p.m. this evening.", options: ["reschedule", "book", "clarify", "arrange"], ans: 1, exp: "'Book a table' nghĩa là đặt bàn trước tại nhà hàng." },
+  { id: 93, unit: 8, target: "reschedule", q: "The director is busy on Tuesday, so we need to ______ the appointment to Thursday.", options: ["attend", "book", "reschedule", "commence"], ans: 2, exp: "'Reschedule' nghĩa là dời lịch/đổi lịch hẹn từ thứ Ba sang thứ Năm." },
+  { id: 94, unit: 8, target: "make a call", q: "\"I'll ______ to the supplier now to confirm the delivery date.\"", options: ["make a call", "make a comparison", "call to order", "keep track of"], ans: 0, exp: "'Make a call' nghĩa là gọi điện thoại cho nhà cung cấp để xác nhận ngày giao hàng." },
+  { id: 95, unit: 8, target: "available", q: "\"Are you ______ tomorrow afternoon? I'd like to discuss the new project with you.\"", options: ["qualified", "available", "familiar", "successful"], ans: 1, exp: "'Available' trong ngữ cảnh đặt lịch hẹn nghĩa là rảnh rỗi, có thể gặp mặt." },
+  { id: 96, unit: 8, target: "free", q: "\"I'm ______ this afternoon, so you can come and see me anytime after 2 p.m.\"", options: ["free", "stressed", "organized", "traditional"], ans: 0, exp: "'Free' nghĩa là rảnh, không bận việc nên có thể tiếp khách sau 2 giờ chiều." },
+  { id: 97, unit: 8, target: "clarify", q: "The customer was confused about the meeting time, so the secretary called again to ______ the details.", options: ["expand", "clarify", "compete", "interrupt"], ans: 1, exp: "'Clarify' nghĩa là làm rõ thông tin để khách hàng không bị nhầm lẫn." },
+  { id: 98, unit: 8, target: "contact details", q: "Please send me your phone number and email address so I can update your ______.", options: ["scheduling details", "contact details", "delivery charges", "office supplies"], ans: 1, exp: "Số điện thoại và địa chỉ email là 'contact details' (thông tin liên hệ)." },
+  { id: 99, unit: 8, target: "scheduling details", q: "Before confirming the meeting, the secretary checked the date, time, and location to make sure all the ______ were correct.", options: ["contact details", "quality details", "scheduling details", "recruitment details"], ans: 2, exp: "Ngày, giờ và địa điểm họp là 'scheduling details' (chi tiết lịch trình)." },
+
+  // UNIT 9 — BUSINESS LETTERS (100–111)
+  { id: 100, unit: 9, target: "sender", q: "I received an email from the company, but I don't know who sent it. I need to identify the ______.", options: ["recipient", "sender", "host", "client"], ans: 1, exp: "'Sender' là người gửi thư/email." },
+  { id: 101, unit: 9, target: "recipient", q: "Please check the address carefully to make sure the letter reaches the correct ______.", options: ["sender", "recipient", "chairperson", "competitor"], ans: 1, exp: "'Recipient' là người nhận thư." },
+  { id: 102, unit: 9, target: "salutation", q: "When writing a formal letter, you should begin with an appropriate ______, such as \"Dear Mr. Brown.\"", options: ["body", "closing", "salutation", "signature"], ans: 2, exp: "'Salutation' là lời chào mở đầu bức thư (ví dụ: Dear Mr. Brown)." },
+  { id: 103, unit: 9, target: "body", q: "The ______ of the letter contains the main information, including the reason for writing and any important details.", options: ["salutation", "body", "closing", "signature"], ans: 1, exp: "'Body' (phần thân thư) chứa nội dung chính và các chi tiết quan trọng." },
+  { id: 104, unit: 9, target: "keep it brief", q: "The manager asked me to ______ because the original email was too long and contained unnecessary information.", options: ["keep it brief", "make a comparison", "keep track of", "set up"], ans: 0, exp: "'Keep it brief' nghĩa là viết ngắn gọn, súc tích, bỏ thông tin thừa." },
+  { id: 105, unit: 9, target: "pertinent", q: "Please include only information that is ______ to the customer's complaint. Unrelated details are unnecessary.", options: ["portable", "pertinent", "traditional", "successful"], ans: 1, exp: "'Pertinent' (liên quan trực tiếp, thích đáng) trái nghĩa với 'unrelated' (không liên quan)." },
+  { id: 106, unit: 9, target: "closing", q: "After writing the main message, you should add a polite ______ before your name.", options: ["figure", "closing", "body", "title"], ans: 1, exp: "'Closing' là lời chào kết thúc thư (ví dụ: Sincerely yours) trước khi ký tên." },
+  { id: 107, unit: 9, target: "Sincerely yours", q: "When writing to a business partner, you can end your letter with \"______\" if you know the recipient's name.", options: ["See you later", "Sincerely yours", "What's up", "Bye for now"], ans: 1, exp: "'Sincerely yours' là câu kết thư trang trọng tiêu chuẩn trong thư thương mại khi biết tên người nhận." },
+  { id: 108, unit: 9, target: "Respectfully yours", q: "The lawyer ended the formal letter with \"______\" to express respect for the recipient.", options: ["Respectfully yours", "See you soon", "Take care", "Bye"], ans: 0, exp: "'Respectfully yours' thể hiện sự kính trọng cao trong thư từ trang trọng." },
+  { id: 109, unit: 9, target: "signature", q: "The contract is not valid until the manager adds her ______ at the bottom of the document.", options: ["salutation", "signature", "body", "recipient"], ans: 1, exp: "'Signature' (chữ ký) ở cuối văn bản giúp hợp đồng có hiệu lực pháp lý." },
+  { id: 110, unit: 9, target: "attach", q: "Please ______ the price list to your email before sending it to the customer.", options: ["adjourn", "attach", "interrupt", "reschedule"], ans: 1, exp: "'Attach' nghĩa là đính kèm tệp tin (bảng giá) vào email." },
+  { id: 111, unit: 9, target: "purchase order", q: "The buyer sent the supplier a ______ listing the products, quantities, and prices they wanted to purchase.", options: ["social event", "purchase order", "cover letter", "visitor's pass"], ans: 1, exp: "'Purchase order' (đơn đặt mua hàng chính thức) liệt kê sản phẩm, số lượng và đơn giá." },
+
+  // UNIT 10 — GRAPHS AND CHARTS (112–122)
+  { id: 112, unit: 10, target: "line graph", q: "The manager used a ______ to show how the company's sales changed from January to December.", options: ["pie chart", "line graph", "brochure", "memo"], ans: 1, exp: "'Line graph' (biểu đồ đường) dùng để biểu diễn sự thay đổi/xu hướng theo thời gian (từ tháng 1 đến tháng 12)." },
+  { id: 113, unit: 10, target: "demonstrates", q: "This chart clearly ______ that online sales have grown significantly over the past three years.", options: ["demonstrates", "adjourns", "interrupts", "relocates"], ans: 0, exp: "'Demonstrates' (cho thấy/chứng minh rõ ràng) số liệu tăng trưởng trên biểu đồ." },
+  { id: 114, unit: 10, target: "increased", q: "Sales ______ from $10,000 to $15,000 last month, so the company earned more money.", options: ["decreased", "increased", "relocated", "competed"], ans: 1, exp: "Doanh số đi từ $10,000 lên $15,000 là tăng ('increased')." },
+  { id: 115, unit: 10, target: "decrease", q: "Because of the economic slowdown, the number of customers visiting the store began to ______.", options: ["increase", "decrease", "diversify", "manufacture"], ans: 1, exp: "Suy thoái kinh tế khiến lượng khách ghé cửa hàng bắt đầu giảm ('decrease')." },
+  { id: 116, unit: 10, target: "figure", q: "According to the latest sales ______, the company sold 2,500 products last month.", options: ["figure", "title", "quality", "arrangement"], ans: 0, exp: "'Sales figure' nghĩa là số liệu bán hàng." },
+  { id: 117, unit: 10, target: "bar graph", q: "The manager used a ______ to compare the sales figures of five different branches.", options: ["line graph", "bar graph", "cover letter", "memo"], ans: 1, exp: "'Bar graph' (biểu đồ cột) thích hợp nhất để so sánh số liệu giữa các nhóm/chi nhánh khác nhau." },
+  { id: 118, unit: 10, target: "make a comparison", q: "Before choosing a supplier, we need to ______ between the prices and quality of their products.", options: ["keep it brief", "make a comparison", "call to order", "leave a message"], ans: 1, exp: "'Make a comparison' nghĩa là thực hiện sự so sánh về giá cả và chất lượng." },
+  { id: 119, unit: 10, target: "measure up", q: "The candidate has excellent qualifications, but her performance during the interview did not ______ our expectations.", options: ["measure up", "set up", "cut back", "seek out"], ans: 0, exp: "'Measure up (to expectations)' nghĩa là đáp ứng/đạt được kỳ vọng đề ra." },
+  { id: 120, unit: 10, target: "competitor", q: "Our company has lost several customers to a major ______ that offers lower prices.", options: ["employee", "competitor", "recipient", "host"], ans: 1, exp: "'Competitor' là đối thủ cạnh tranh trên thị trường." },
+  { id: 121, unit: 10, target: "pie chart", q: "The report includes a ______ showing how the company's budget is divided among different departments.", options: ["bar graph", "line graph", "pie chart", "memo"], ans: 2, exp: "'Pie chart' (biểu đồ tròn) thể hiện tỷ lệ phân chia ngân sách (tổng 100%) giữa các phòng ban." },
+  { id: 122, unit: 10, target: "the big picture", q: "Instead of focusing only on monthly sales, the manager wants us to consider ______ and understand the company's overall performance.", options: ["the big picture", "a large selection of", "contact details", "a brand new line"], ans: 0, exp: "'The big picture' nghĩa là bức tranh toàn cảnh, tầm nhìn tổng thể thay vì chỉ nhìn tiểu tiết." },
+
+  // UNIT 11 — WRITING INVITATIONS (123–132)
+  { id: 123, unit: 11, target: "social event", q: "The company is organizing a dinner and music event for employees and their families. It will be a ______.", options: ["business letter", "social event", "purchasing meeting", "recruitment process"], ans: 1, exp: "'Social event' là sự kiện giao lưu xã hội (tiệc tối, âm nhạc) dành cho nhân viên và gia đình." },
+  { id: 124, unit: 11, target: "invitation", q: "We are sending an ______ to all our business partners to attend the company's anniversary celebration.", options: ["invitation", "receipt", "memo", "purchase order"], ans: 0, exp: "'Invitation' (thư mời) gửi tới đối tác để mời tham dự lễ kỷ niệm." },
+  { id: 125, unit: 11, target: "host", q: "The ______ welcomed all the guests and thanked them for attending the event.", options: ["recipient", "host", "competitor", "employee"], ans: 1, exp: "'Host' là chủ tiệc/đơn vị đăng cai tổ chức sự kiện, đón tiếp khách mời." },
+  { id: 126, unit: 11, target: "product launch", q: "The company will introduce its latest smartphone to the public at a ______ next month.", options: ["cocktail party", "product launch", "recruitment meeting", "business letter"], ans: 1, exp: "'Product launch' là sự kiện ra mắt sản phẩm mới trước công chúng." },
+  { id: 127, unit: 11, target: "cocktail party", q: "The guests enjoyed drinks and light snacks while talking to business partners at the ______.", options: ["product launch", "cocktail party", "purchasing department", "conference room"], ans: 1, exp: "'Cocktail party' là tiệc đứng nhẹ có đồ uống và món ăn nhẹ để khách giao lưu." },
+  { id: 128, unit: 11, target: "attire", q: "The invitation says that formal ______ is required, so guests should wear suits or elegant dresses.", options: ["etiquette", "attire", "equipment", "supplies"], ans: 1, exp: "'Formal attire' nghĩa là trang phục trang trọng (vest, đầm dạ hội)." },
+  { id: 129, unit: 11, target: "RSVP", q: "The invitation asks guests to ______ by Friday so the organizers know how many people will attend.", options: ["adjourn", "RSVP", "relocate", "transfer"], ans: 1, exp: "'RSVP' (viết tắt tiếng Pháp) nghĩa là vui lòng phản hồi xác nhận có tham dự hay không." },
+  { id: 130, unit: 11, target: "accept", q: "Thank you for inviting me to the conference. I would be happy to ______ your invitation.", options: ["accept", "decline", "interrupt", "adjourn"], ans: 0, exp: "'Accept an invitation' nghĩa là vui vẻ nhận lời mời tham dự." },
+  { id: 131, unit: 11, target: "decline", q: "Unfortunately, I cannot attend the dinner because I have another appointment. I must politely ______ the invitation.", options: ["accept", "decline", "book", "arrange"], ans: 1, exp: "'Decline an invitation' nghĩa là từ chối lời mời một cách lịch sự vì bận việc khác." },
+  { id: 132, unit: 11, target: "reply by date", q: "Please confirm your attendance no later than June 15. This is the ______.", options: ["contact detail", "reply by date", "closing", "signature"], ans: 1, exp: "'Reply by date' là hạn chót phản hồi xác nhận tham dự." },
+
+  // UNIT 12 — BUSINESS COMMUNICATION (133–141)
+  { id: 133, unit: 12, target: "social networking site", q: "Employees use LinkedIn to connect with other professionals and share career information. LinkedIn is a ______.", options: ["social networking site", "filing cabinet", "purchase order", "law firm"], ans: 0, exp: "LinkedIn là một 'social networking site' (trang mạng xã hội kết nối nghề nghiệp)." },
+  { id: 134, unit: 12, target: "get fired", q: "The manager warned Tom that he could ______ if he continued to arrive late and ignore company rules.", options: ["get promoted", "get fired", "get hired", "get organized"], ans: 1, exp: "'Get fired' nghĩa là bị sa thải nếu tiếp tục đi muộn và vi phạm nội quy." },
+  { id: 135, unit: 12, target: "Internet", q: "Employees need access to the ______ to send emails, research information, and communicate with customers online.", options: ["Internet", "auditorium", "reception desk", "filing cabinet"], ans: 0, exp: "Cần truy cập 'Internet' để gửi email và giao tiếp trực tuyến." },
+  { id: 136, unit: 12, target: "cell phone", q: "I don't have a landline at home, so please call me on my ______.", options: ["laptop", "cell phone", "projector", "microphone"], ans: 1, exp: "'Cell phone' (điện thoại di động) đối lập với 'landline' (điện thoại cố định)." },
+  { id: 137, unit: 12, target: "video conferencing", q: "Since some employees work overseas, the company holds weekly meetings using ______.", options: ["instant messaging", "video conferencing", "voice mail", "social networking sites"], ans: 1, exp: "'Video conferencing' (họp trực tuyến qua video) giúp kết nối nhân viên ở nước ngoài." },
+  { id: 138, unit: 12, target: "social media", q: "The company uses Facebook and Instagram to promote products and communicate with customers through ______.", options: ["social media", "office furniture", "business letters", "receipts"], ans: 0, exp: "Facebook và Instagram là các nền tảng 'social media' (mạng xã hội/truyền thông xã hội)." },
+  { id: 139, unit: 12, target: "function", q: "Employees are required to attend the company's annual awards ______, which will be held at a hotel.", options: ["vacancy", "function", "closure", "figure"], ans: 1, exp: "'Function' trong ngữ cảnh công sở nghĩa là buổi lễ/sự kiện trang trọng (lễ trao giải thường niên)." },
+  { id: 140, unit: 12, target: "instant messaging", q: "Instead of sending emails, the team uses ______ to exchange short messages immediately.", options: ["video conferencing", "instant messaging", "voice mail", "social events"], ans: 1, exp: "'Instant messaging' (nhắn tin tức thời) dùng để trao đổi tin nhắn ngắn ngay lập tức." },
+  { id: 141, unit: 12, target: "voice mail", q: "I called the manager, but she couldn't answer. I left a message in her ______.", options: ["cell phone", "voice mail", "social media", "Internet"], ans: 1, exp: "'Voice mail' (hộp thư thoại) lưu lại lời nhắn thoại khi người nhận không nghe máy." },
+
+  // UNIT 13 — MEETINGS (142–153)
+  { id: 142, unit: 13, target: "call to order", q: "\"Ladies and gentlemen, the meeting will now begin.\" The chairperson is ready to ______.", options: ["leave a message", "call to order", "make a comparison", "set up equipment"], ans: 1, exp: "'Call to order' là tuyên bố chính thức bắt đầu cuộc họp và ổn định trật tự." },
+  { id: 143, unit: 13, target: "adjourn", q: "After discussing all the items on the agenda, the chairperson decided to ______ the meeting.", options: ["attend", "adjourn", "contribute", "commence"], ans: 1, exp: "'Adjourn the meeting' nghĩa là bế mạc/kết thúc cuộc họp sau khi đã thảo luận xong chương trình nghị sự." },
+  { id: 144, unit: 13, target: "attend", q: "All department managers are expected to ______ the monthly meeting at 9 a.m.", options: ["attend", "interrupt", "relocate", "manufacture"], ans: 0, exp: "'Attend the meeting' nghĩa là tham dự cuộc họp hàng tháng." },
+  { id: 145, unit: 13, target: "purpose", q: "The main ______ of today's meeting is to discuss ways to reduce company expenses.", options: ["purpose", "closing", "figure", "quality"], ans: 0, exp: "'Main purpose' là mục đích chính của cuộc họp." },
+  { id: 146, unit: 13, target: "inform", q: "The manager sent an email to ______ employees about the changes to the working schedule.", options: ["inform", "interrupt", "compete", "decline"], ans: 0, exp: "'Inform employees about...' nghĩa là thông báo cho nhân viên biết về sự thay đổi lịch làm việc." },
+  { id: 147, unit: 13, target: "commence", q: "The conference is scheduled to ______ at 10 a.m., so please arrive before that time.", options: ["adjourn", "commence", "relocate", "cut back"], ans: 1, exp: "'Commence' (trang trọng) nghĩa là bắt đầu/khai mạc lúc 10 giờ sáng." },
+  { id: 148, unit: 13, target: "contribute", q: "During the discussion, everyone is encouraged to ______ ideas and suggestions.", options: ["contribute", "transfer", "manufacture", "decline"], ans: 0, exp: "'Contribute ideas' nghĩa là đóng góp ý kiến và đề xuất trong buổi thảo luận." },
+  { id: 149, unit: 13, target: "courteous", q: "Even when they disagree, participants should remain ______ and respect each other's opinions.", options: ["stressed", "courteous", "traditional", "portable"], ans: 1, exp: "'Courteous' (lịch sự, nhã nhặn) và tôn trọng ý kiến của nhau ngay cả khi bất đồng quan điểm." },
+  { id: 150, unit: 13, target: "interrupt", q: "Please wait until your colleague finishes speaking. It is impolite to ______ someone during a meeting.", options: ["attend", "interrupt", "contribute", "inform"], ans: 1, exp: "'Interrupt' nghĩa là ngắt lời người khác khi họ đang phát biểu." },
+  { id: 151, unit: 13, target: "chairperson", q: "The person who leads the meeting, introduces agenda items, and manages discussions is the ______.", options: ["recipient", "chairperson", "caller", "retailer"], ans: 1, exp: "'Chairperson' là chủ tọa điều hành cuộc họp." },
+  { id: 152, unit: 13, target: "propose a motion", q: "The committee believes the current policy is unfair. Sarah will ______ to change it.", options: ["propose a motion", "leave a message", "make a call", "sign in"], ans: 0, exp: "'Propose a motion' là đưa ra kiến nghị/đề xuất chính thức trong cuộc họp để biểu quyết." },
+  { id: 153, unit: 13, target: "in advance", q: "Please read the meeting agenda ______ so that you can prepare your questions and comments.", options: ["in charge of", "in advance", "on hold", "brand new"], ans: 1, exp: "'In advance' nghĩa là đọc trước chương trình họp để chuẩn bị câu hỏi." },
+
+  // UNIT 14 — CONFERENCE EQUIPMENT (154–166)
+  { id: 154, unit: 14, target: "provide", q: "The hotel promised to ______ all the equipment needed for the business conference.", options: ["provide", "decline", "compete", "interrupt"], ans: 0, exp: "'Provide' (cung cấp) toàn bộ trang thiết bị cần thiết cho hội nghị." },
+  { id: 155, unit: 14, target: "deliver", q: "The supplier will ______ the microphones and projectors to the conference room before 8 a.m.", options: ["attend", "deliver", "adjourn", "inform"], ans: 1, exp: "'Deliver' (giao hàng/vận chuyển thiết bị tới phòng hội nghị) trước 8 giờ sáng." },
+  { id: 156, unit: 14, target: "set up", q: "The technicians arrived early to ______ the sound system and computers before the presentation.", options: ["set up", "cut back", "seek out", "fill out"], ans: 0, exp: "'Set up' nghĩa là lắp đặt, thiết lập hệ thống âm thanh và máy tính." },
+  { id: 157, unit: 14, target: "equipment", q: "The conference room doesn't have the necessary ______ for a video presentation.", options: ["supplies", "equipment", "recipients", "clients"], ans: 1, exp: "'Equipment' (trang thiết bị máy móc) cần thiết cho việc trình chiếu video." },
+  { id: 158, unit: 14, target: "flipchart", q: "The presenter wrote the main points on a ______ so everyone could follow the discussion.", options: ["filing cabinet", "flipchart", "office desk", "coat rack"], ans: 1, exp: "'Flipchart' là bảng kẹp giấy lật dùng để viết các ý chính trong buổi thuyết trình/thảo luận." },
+  { id: 159, unit: 14, target: "laptop", q: "Please bring your ______ because you need to access the presentation files during the meeting.", options: ["laptop", "stapler", "shelf", "paperclip"], ans: 0, exp: "'Laptop' (máy tính xách tay) dùng để mở các tệp bài thuyết trình." },
+  { id: 160, unit: 14, target: "projector", q: "The technician used a ______ to display the presentation slides on the wall.", options: ["microphone", "projector", "flipchart", "filing cabinet"], ans: 1, exp: "'Projector' là máy chiếu dùng để chiếu slide lên tường hoặc màn chiếu." },
+  { id: 161, unit: 14, target: "screen", q: "The audience couldn't see the presentation clearly because the ______ was too small.", options: ["screen", "laptop", "microphone", "speaker"], ans: 0, exp: "'Screen' (màn chiếu/màn hình) quá nhỏ khiến khán giả không nhìn rõ bài thuyết trình." },
+  { id: 162, unit: 14, target: "microphone", q: "The presenter spoke into the ______ so that everyone in the large room could hear her.", options: ["projector", "microphone", "screen", "flipchart"], ans: 1, exp: "'Microphone' (micrô) giúp khuếch đại giọng nói của diễn giả trong phòng lớn." },
+  { id: 163, unit: 14, target: "auditorium", q: "The company held its annual conference in a large ______ that could accommodate 500 people.", options: ["office supply store", "auditorium", "filing cabinet", "reception desk"], ans: 1, exp: "'Auditorium' là hội trường lớn có sức chứa hàng trăm người." },
+  { id: 164, unit: 14, target: "portable", q: "We chose a ______ projector because we need to carry it between different meeting rooms.", options: ["traditional", "portable", "familiar", "successful"], ans: 1, exp: "'Portable' (nhỏ gọn, có thể mang theo/di động) thuận tiện di chuyển giữa các phòng họp." },
+  { id: 165, unit: 14, target: "deluxe", q: "The hotel offers a ______ conference package with comfortable seating, advanced technology, and premium services.", options: ["stressed", "deluxe", "traditional", "familiar"], ans: 1, exp: "'Deluxe' (cao cấp, sang trọng) đi với dịch vụ hạng nhất và công nghệ tiên tiến." },
+  { id: 166, unit: 14, target: "speakers", q: "The presentation had no sound because the ______ were not connected properly.", options: ["shelves", "speakers", "folders", "staplers"], ans: 1, exp: "'Speakers' (hệ thống loa) chưa được kết nối đúng nên bài thuyết trình không có tiếng." },
+
+  // UNIT 15 — COMPANY ACTIVITIES (167–180)
+  { id: 167, unit: 15, target: "founding", q: "The company celebrated the 20th anniversary of its ______ with a special event for employees.", options: ["closure", "founding", "relocation", "competition"], ans: 1, exp: "'Anniversary of its founding' nghĩa là lễ kỷ niệm ngày thành lập công ty." },
+  { id: 168, unit: 15, target: "set up", q: "Two friends decided to ______ a small business selling handmade furniture.", options: ["set up", "cut back", "adjourn", "interrupt"], ans: 0, exp: "'Set up a business' nghĩa là thành lập/khởi nghiệp một doanh nghiệp nhỏ." },
+  { id: 169, unit: 15, target: "imports", q: "The company buys coffee beans from Brazil and brings them into Vietnam. It ______ coffee beans.", options: ["manufactures", "imports", "relocates", "diversifies"], ans: 1, exp: "Mua hàng từ nước ngoài (Brazil) đưa về Việt Nam là nhập khẩu ('imports')." },
+  { id: 170, unit: 15, target: "manufacture", q: "The factory uses machines and workers to ______ thousands of electronic devices every month.", options: ["compete", "manufacture", "seek out", "attend"], ans: 1, exp: "'Manufacture' nghĩa là sản xuất hàng loạt thiết bị điện tử trong nhà máy." },
+  { id: 171, unit: 15, target: "expand", q: "The business is doing well, so the owners plan to ______ by opening two more branches.", options: ["expand", "decline", "adjourn", "interrupt"], ans: 0, exp: "'Expand' (mở rộng quy mô kinh doanh) bằng cách mở thêm hai chi nhánh." },
+  { id: 172, unit: 15, target: "relocate", q: "Because rent in the city centre is too expensive, the company will ______ its office to a cheaper location.", options: ["manufacture", "relocate", "compete", "diversify"], ans: 1, exp: "'Relocate' nghĩa là di dời địa điểm văn phòng sang nơi có giá thuê rẻ hơn." },
+  { id: 173, unit: 15, target: "premises", q: "The company has moved to new ______ with a larger warehouse and more office space.", options: ["premises", "supplies", "recipients", "figures"], ans: 0, exp: "'Premises' là cơ sở, mặt bằng kinh doanh (bao gồm nhà kho và khu văn phòng)." },
+  { id: 174, unit: 15, target: "closure", q: "After losing money for several years, the factory announced its ______ and stopped production.", options: ["founding", "closure", "expansion", "recruitment"], ans: 1, exp: "Thua lỗ nhiều năm dẫn đến việc nhà máy thông báo đóng cửa ('closure') và ngừng sản xuất." },
+  { id: 175, unit: 15, target: "compete", q: "Several companies are trying to ______ for the same customers by offering lower prices.", options: ["compete", "contribute", "adjourn", "inform"], ans: 0, exp: "'Compete for customers' nghĩa là cạnh tranh giành khách hàng." },
+  { id: 176, unit: 15, target: "maintain a foothold", q: "Although the company is small, it has managed to ______ in the local market for more than 20 years.", options: ["cut back", "maintain a foothold", "get fired", "set up equipment"], ans: 1, exp: "'Maintain a foothold' nghĩa là giữ vững chỗ đứng/thị phần ổn định trên thị trường." },
+  { id: 177, unit: 15, target: "diversify", q: "The company used to sell only furniture, but it now offers office supplies and computer accessories. It has decided to ______.", options: ["relocate", "diversify", "adjourn", "compete"], ans: 1, exp: "'Diversify' nghĩa là đa dạng hóa danh mục sản phẩm kinh doanh." },
+  { id: 178, unit: 15, target: "cut back", q: "Due to falling profits, the company needs to ______ on unnecessary expenses.", options: ["cut back", "seek out", "set up", "go from strength to strength"], ans: 0, exp: "'Cut back on expenses' nghĩa là cắt giảm các khoản chi tiêu không cần thiết." },
+  { id: 179, unit: 15, target: "seek out", q: "The HR department is trying to ______ talented graduates from local universities.", options: ["cut back", "seek out", "adjourn", "decline"], ans: 1, exp: "'Seek out' nghĩa là chủ động tìm kiếm sinh viên tốt nghiệp tài năng." },
+  { id: 180, unit: 15, target: "gone from strength to strength", q: "Since opening its second branch, the restaurant has become more popular every year. It has ______.", options: ["maintained a foothold", "gone from strength to strength", "cut back", "relocated"], ans: 1, exp: "'Go from strength to strength' là thành ngữ nghĩa là ngày càng phát triển vững mạnh và thành công hơn." },
+
+  // UNIT 16 — ADMINISTRATIVE ASSISTANT (181–194 + 198)
+  { id: 181, unit: 16, target: "K (thousand)", q: "The job advertisement offers a salary of $35K. What does \"K\" mean in this context?", options: ["The salary is paid weekly.", "The salary is approximately 35 thousand dollars.", "The salary is paid in cash.", "The salary includes transportation costs."], ans: 1, exp: "Trong tin tuyển dụng, 'K' là viết tắt của nghìn (thousand), tức $35K = 35.000 đô la." },
+  { id: 182, unit: 16, target: "p.a. (per annum)", q: "The advertisement says the position pays $40K p.a. What does \"p.a.\" tell you about the salary?", options: ["It is paid per hour.", "It is paid each month.", "It is an annual salary.", "It is a one-time payment."], ans: 2, exp: "'p.a.' viết tắt của 'per annum' (mỗi năm), chỉ mức lương tính theo năm ('annual salary')." },
+  { id: 183, unit: 16, target: "Approx. / yrs.", q: "The job requires approximately 3 years of administrative experience. The advertisement uses \"Approx. 3 yrs.\" What does this indicate?", options: ["Exactly three months", "About three years", "At least thirty years", "Three days per week"], ans: 1, exp: "'Approx. 3 yrs.' nghĩa là khoảng 3 năm ('About three years')." },
+  { id: 184, unit: 16, target: "essential", q: "Applicants must have excellent computer skills because using office software is ______ for this position.", options: ["desirable", "beneficial", "essential", "traditional"], ans: 2, exp: "'Essential' (thiết yếu/bắt buộc) tương ứng với yêu cầu 'must have' (bắt buộc phải có)." },
+  { id: 185, unit: 16, target: "w.p.m.", q: "The job advertisement says applicants must type at least 60 w.p.m. This refers to their typing speed in ______.", options: ["words per minute", "working periods per month", "written pages per meeting", "weekly performance measurements"], ans: 0, exp: "'w.p.m.' là viết tắt của 'words per minute' (số từ gõ được mỗi phút)." },
+  { id: 186, unit: 16, target: "IT", q: "The advertisement says that knowledge of IT is required. Applicants should be able to use ______.", options: ["office furniture", "information technology", "social events", "business attire"], ans: 1, exp: "'IT' là viết tắt của 'Information Technology' (công nghệ thông tin)." },
+  { id: 187, unit: 16, target: "esp. (especially)", q: "The position involves answering customer emails, ______ handling complaints and solving problems.", options: ["approx.", "esp.", "p.a.", "w.p.m."], ans: 1, exp: "'esp.' là viết tắt của 'especially' (đặc biệt là việc xử lý khiếu nại và giải quyết vấn đề)." },
+  { id: 188, unit: 16, target: "Yrs. (years)", q: "The advertisement says applicants with 5 yrs. of experience are preferred. \"Yrs.\" stands for ______.", options: ["yearly reports", "years", "young recruits", "your responsibilities"], ans: 1, exp: "'Yrs.' là chữ viết tắt thông dụng của 'years' (năm)." },
+  { id: 189, unit: 16, target: "Exp. (experience)", q: "In the job advertisement, \"Exp. in administration preferred\" means that applicants with administrative ______ are preferred.", options: ["equipment", "experience", "etiquette", "invitations"], ans: 1, exp: "'Exp.' là viết tắt của 'experience' (kinh nghiệm làm việc trong lĩnh vực hành chính)." },
+  { id: 190, unit: 16, target: "attention to detail", q: "The manager checks every email, report, and invoice carefully to make sure there are no mistakes. She has excellent ______.", options: ["attention to detail", "social networking", "scheduling details", "delivery charges"], ans: 0, exp: "'Attention to detail' nghĩa là sự tỉ mỉ, chú trọng đến từng chi tiết nhỏ để không mắc lỗi." },
+  { id: 191, unit: 16, target: "initiative", q: "When the printer stopped working, Tom fixed it without waiting for his manager to tell him what to do. He showed ______.", options: ["experience", "initiative", "etiquette", "closure"], ans: 1, exp: "'Show initiative' nghĩa là có tính chủ động giải quyết vấn đề mà không cần chờ nhắc nhở." },
+  { id: 192, unit: 16, target: "beneficial", q: "Learning how to use the new accounting software will be ______ because it will save employees time.", options: ["stressed", "beneficial", "traditional", "familiar"], ans: 1, exp: "'Beneficial' (có lợi/hữu ích) vì phần mềm mới giúp tiết kiệm thời gian cho nhân viên." },
+  { id: 193, unit: 16, target: "cover letter", q: "When applying for the administrative assistant position, you should include a CV and a ______ explaining your skills and suitability.", options: ["receipt", "cover letter", "memo", "purchase order"], ans: 1, exp: "'Cover letter' (thư xin việc) nộp kèm CV để trình bày kỹ năng và sự phù hợp." },
+  { id: 194, unit: 16, target: "administrative assistant", q: "The company wants an applicant who can manage appointments, prepare reports, answer emails, and organize office activities. These responsibilities are typical of an ______.", options: ["administrative assistant", "graphic designer", "competitor", "retailer"], ans: 0, exp: "Quản lý lịch hẹn, soạn báo cáo, trả lời email và tổ chức hoạt động văn phòng là nhiệm vụ điển hình của 'administrative assistant' (trợ lý hành chính)." },
+  { id: 198, unit: 16, target: "desirable", q: "The job advertisement says that a university degree is required, but experience working in a large company would be an advantage. This experience is ______.", options: ["essential", "desirable", "approximate", "beneficial"], ans: 1, exp: "'Desirable' (ưu tiên/nếu có thì tốt, mang lại lợi thế) khác với 'essential' (bắt buộc phải có)." }
+];
+
+/**
+ * ============================================================================
+ * APPLICATION STATE & STORAGE ENGINE (LOCALSTORAGE)
+ * ============================================================================
+ */
+const STORAGE_KEY = 'office_english_vocab_app_v1';
+
+const defaultState = {
+  darkMode: false,
+  // Map of questionId -> { attempts: number, correct: number, lastStatus: 'correct'|'incorrect' }
+  progress: {},
+  // Array of questionIds currently marked as mistakes to review
+  mistakes: [],
+  // Array of past completed sessions
+  history: [],
+  // Unfinished active session saved automatically
+  activeSession: null,
+  // User preferences
+  settings: {
+    shuffleQuestions: false,
+    shuffleOptions: false,
+    showExplanations: true,
+    timerEnabled: false,
+    mode: 'practice' // 'practice' (immediate feedback) | 'test' (feedback at end)
+  }
+};
+
+const app = {
+  state: JSON.parse(JSON.stringify(defaultState)),
+  currentView: 'dashboard',
+  timerInterval: null,
+
+  init() {
+    this.loadState();
+    this.applyTheme();
+    this.updateMistakeBadges();
+    this.bindKeyboardShortcuts();
+    this.navigate('dashboard');
+  },
+
+  loadState() {
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        this.state = {
+          ...defaultState,
+          ...parsed,
+          settings: { ...defaultState.settings, ...(parsed.settings || {}) }
+        };
+      }
+    } catch (e) {
+      console.error("Failed to load state from LocalStorage:", e);
+    }
+  },
+
+  saveState() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(this.state));
+      this.updateMistakeBadges();
+    } catch (e) {
+      console.error("Failed to save state to LocalStorage:", e);
+    }
+  },
+
+  applyTheme() {
+    const html = document.documentElement;
+    if (this.state.darkMode) {
+      html.classList.add('dark');
+    } else {
+      html.classList.remove('dark');
+    }
+  },
+
+  toggleDarkMode() {
+    this.state.darkMode = !this.state.darkMode;
+    this.applyTheme();
+    this.saveState();
+  },
+
+  updateMistakeBadges() {
+    const count = this.state.mistakes.length;
+    const deskBadge = document.getElementById('nav-mistake-badge');
+    const mobBadge = document.getElementById('mob-mistake-badge');
+    if (deskBadge) deskBadge.textContent = count;
+    if (mobBadge) mobBadge.textContent = count;
+  },
+
+  showToast(msg) {
+    const toast = document.getElementById('toast');
+    const toastMsg = document.getElementById('toast-msg');
+    toastMsg.textContent = msg;
+    toast.classList.remove('hidden');
+    toast.classList.add('flex');
+    clearTimeout(this._toastTimer);
+    this._toastTimer = setTimeout(() => {
+      toast.classList.add('hidden');
+      toast.classList.remove('flex');
+    }, 2600);
+  },
+
+  showModal(title, body, onConfirm, confirmText = "Confirm", isDanger = false) {
+    const modal = document.getElementById('custom-modal');
+    document.getElementById('modal-title').textContent = title;
+    document.getElementById('modal-body').textContent = body;
+    const btnConfirm = document.getElementById('modal-confirm');
+    const btnCancel = document.getElementById('modal-cancel');
+
+    btnConfirm.textContent = confirmText;
+    btnConfirm.className = isDanger
+      ? "px-4 py-2 rounded-xl text-sm font-semibold bg-rose-500 hover:bg-rose-600 text-white shadow-sm"
+      : "px-4 py-2 rounded-xl text-sm font-semibold bg-pastelBlue-500 hover:bg-pastelBlue-600 text-white shadow-sm";
+
+    modal.classList.remove('hidden');
+    modal.classList.add('flex');
+
+    const cleanup = () => {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      btnConfirm.onclick = null;
+      btnCancel.onclick = null;
+    };
+
+    btnCancel.onclick = cleanup;
+    btnConfirm.onclick = () => {
+      cleanup();
+      if (onConfirm) onConfirm();
+    };
+  },
+
+  stopTimer() {
+    if (this.timerInterval) {
+      clearInterval(this.timerInterval);
+      this.timerInterval = null;
+    }
+  },
+
+  startTimer() {
+    this.stopTimer();
+    this.timerInterval = setInterval(() => {
+      if (!this.state.activeSession || this.currentView !== 'quiz') return;
+      this.state.activeSession.elapsedSeconds += 1;
+      const timerEl = document.getElementById('quiz-timer-display');
+      if (timerEl) {
+        timerEl.textContent = this.formatTime(this.state.activeSession.elapsedSeconds);
+      }
+      if (this.state.activeSession.elapsedSeconds % 5 === 0) {
+        this.saveState();
+      }
+    }, 1000);
+  },
+
+  formatTime(totalSec) {
+    const mins = Math.floor(totalSec / 60);
+    const secs = totalSec % 60;
+    return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+  },
+
+  navigate(view) {
+    if (view !== 'quiz') {
+      this.stopTimer();
+    }
+    this.currentView = view;
+
+    // Update desktop nav active styles
+    document.querySelectorAll('.nav-btn').forEach(btn => {
+      btn.classList.remove('bg-white', 'dark:bg-slate-800', 'text-pastelBlue-600', 'dark:text-pastelBlue-300', 'shadow-xs');
+      btn.classList.add('text-slate-600', 'dark:text-slate-300', 'hover:text-slate-900', 'dark:hover:text-white');
+    });
+    const activeDesk = document.getElementById(`nav-${view === 'all-setup' ? 'all' : view}`);
+    if (activeDesk) {
+      activeDesk.classList.add('bg-white', 'dark:bg-slate-800', 'text-pastelBlue-600', 'dark:text-pastelBlue-300', 'shadow-xs');
+      activeDesk.classList.remove('text-slate-600', 'dark:text-slate-300');
+    }
+
+    // Update mobile nav active styles
+    document.querySelectorAll('.mob-nav-btn').forEach(btn => {
+      btn.classList.remove('bg-pastelBlue-100', 'dark:bg-pastelBlue-900/50', 'text-pastelBlue-700', 'dark:text-pastelBlue-300');
+      btn.classList.add('text-slate-600', 'dark:text-slate-300');
+      if (btn.dataset.mob === view) {
+        btn.classList.add('bg-pastelBlue-100', 'dark:bg-pastelBlue-900/50', 'text-pastelBlue-700', 'dark:text-pastelBlue-300');
+        btn.classList.remove('text-slate-600', 'dark:text-slate-300');
+      }
+    });
+
+    const main = document.getElementById('app-main');
+    switch (view) {
+      case 'dashboard':
+        main.innerHTML = this.renderDashboard();
+        break;
+      case 'units':
+        main.innerHTML = this.renderUnitsSelection();
+        break;
+      case 'all-setup':
+        main.innerHTML = this.renderAllUnitsSetup();
+        break;
+      case 'mistakes':
+        main.innerHTML = this.renderMistakesView();
+        break;
+      case 'coverage':
+        main.innerHTML = this.renderCoverageView();
+        break;
+      case 'quiz':
+        main.innerHTML = this.renderQuizView();
+        if (this.state.activeSession && this.state.activeSession.timerEnabled) {
+          this.startTimer();
+        }
+        break;
+      case 'results':
+        main.innerHTML = this.renderResultsView();
+        break;
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  },
+
+  /**
+   * ==========================================================================
+   * SESSION CREATION & QUIZ ENGINE
+   * ==========================================================================
+   */
+  shuffleArray(arr) {
+    const copy = [...arr];
+    for (let i = copy.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy;
+  },
+
+  startSession({ title, type, unitId = null, questionIds, shuffleQ, shuffleOpt, mode, timerEnabled }) {
+    let qList = [...questionIds];
+    if (shuffleQ) {
+      qList = this.shuffleArray(qList);
+    }
+
+    // Build per-question item with optional option permutation
+    const items = qList.map(qId => {
+      const qObj = QUESTIONS_DB.find(item => item.id === qId);
+      let optionOrder = [0, 1, 2, 3];
+      if (shuffleOpt) {
+        optionOrder = this.shuffleArray(optionOrder);
+      }
+      return {
+        qId,
+        optionOrder,          // maps displayed index [0..3] -> original option index
+        selectedDisplayIdx: null,
+        submitted: false,
+        isCorrect: null
+      };
+    });
+
+    this.state.activeSession = {
+      id: Date.now(),
+      title,
+      type, // 'unit' | 'all' | 'mistakes' | 'retry-wrong'
+      unitId,
+      mode: mode || this.state.settings.mode,
+      timerEnabled: timerEnabled !== undefined ? timerEnabled : this.state.settings.timerEnabled,
+      shuffleQ: !!shuffleQ,
+      shuffleOpt: !!shuffleOpt,
+      elapsedSeconds: 0,
+      currentIndex: 0,
+      items
+    };
+
+    this.saveState();
+    this.navigate('quiz');
+  },
+
+  startUnitPractice(unitId, shuffleQ = false) {
+    const unitMeta = UNITS_META.find(u => u.id === unitId);
+    const qIds = QUESTIONS_DB.filter(q => q.unit === unitId).map(q => q.id);
+    this.startSession({
+      title: `Unit ${unitId}: ${unitMeta.name}`,
+      type: 'unit',
+      unitId,
+      questionIds: qIds,
+      shuffleQ,
+      shuffleOpt: this.state.settings.shuffleOptions,
+      mode: this.state.settings.mode,
+      timerEnabled: this.state.settings.timerEnabled
+    });
+  },
+
+  startAllUnitsPractice() {
+    const countVal = document.getElementById('all-count-select').value;
+    const shuffleQ = document.getElementById('all-shuffle-q').checked;
+    const shuffleOpt = document.getElementById('all-shuffle-opt').checked;
+    const timerEnabled = document.getElementById('all-timer').checked;
+    const mode = document.querySelector('input[name="all-mode"]:checked').value;
+
+    // Persist preferences
+    this.state.settings.shuffleQuestions = shuffleQ;
+    this.state.settings.shuffleOptions = shuffleOpt;
+    this.state.settings.timerEnabled = timerEnabled;
+    this.state.settings.mode = mode;
+    this.saveState();
+
+    let selectedIds = [];
+    if (countVal === 'all') {
+      selectedIds = QUESTIONS_DB.map(q => q.id);
+    } else {
+      const targetCount = parseInt(countVal, 10);
+      // Stratified distribution across all 16 units for balanced coverage
+      const byUnit = {};
+      UNITS_META.forEach(u => {
+        byUnit[u.id] = this.shuffleArray(QUESTIONS_DB.filter(q => q.unit === u.id).map(q => q.id));
+      });
+      let unitCursor = 0;
+      const unitOrder = this.shuffleArray(UNITS_META.map(u => u.id));
+      while (selectedIds.length < targetCount) {
+        const uId = unitOrder[unitCursor % unitOrder.length];
+        if (byUnit[uId].length > 0) {
+          selectedIds.push(byUnit[uId].pop());
+        }
+        unitCursor++;
+        if (unitCursor > 500) break;
+      }
+    }
+
+    this.startSession({
+      title: countVal === 'all' ? 'All Units Practice (198 Questions)' : `Mixed Practice (${selectedIds.length} Questions)`,
+      type: 'all',
+      questionIds: selectedIds,
+      shuffleQ: countVal === 'all' ? shuffleQ : true,
+      shuffleOpt,
+      mode,
+      timerEnabled
+    });
+  },
+
+  startMistakesPractice() {
+    if (this.state.mistakes.length === 0) {
+      this.showToast("Great job! You have no mistakes to review.");
+      return;
+    }
+    this.startSession({
+      title: `Mistakes Review (${this.state.mistakes.length} Questions)`,
+      type: 'mistakes',
+      questionIds: [...this.state.mistakes],
+      shuffleQ: true,
+      shuffleOpt: this.state.settings.shuffleOptions,
+      mode: 'practice',
+      timerEnabled: false
+    });
+  },
+
+  resumeActiveSession() {
+    if (this.state.activeSession) {
+      this.navigate('quiz');
+    }
+  },
+
+  discardActiveSession() {
+    this.showModal(
+      "Discard Unfinished Session?",
+      "Your current unfinished quiz progress will be cleared. Completed question statistics in your Dashboard will remain saved.",
+      () => {
+        this.state.activeSession = null;
+        this.saveState();
+        this.navigate('dashboard');
+        this.showToast("Unfinished session discarded.");
+      },
+      "Discard",
+      true
+    );
+  },
+
+  selectOption(displayIdx) {
+    const session = this.state.activeSession;
+    if (!session) return;
+    const item = session.items[session.currentIndex];
+    // Lock answer if already submitted in practice mode
+    if (item.submitted && session.mode === 'practice') return;
+
+    item.selectedDisplayIdx = displayIdx;
+    this.saveState();
+    this.refreshQuizCard();
+  },
+
+  submitCurrentAnswer() {
+    const session = this.state.activeSession;
+    if (!session) return;
+    const item = session.items[session.currentIndex];
+    if (item.selectedDisplayIdx === null) {
+      this.showToast("Please select an option (A, B, C, or D) first.");
+      return;
+    }
+    if (item.submitted && session.mode === 'practice') return;
+
+    const qObj = QUESTIONS_DB.find(q => q.id === item.qId);
+    const chosenOriginalIdx = item.optionOrder[item.selectedDisplayIdx];
+    const isCorrect = chosenOriginalIdx === qObj.ans;
+
+    item.submitted = true;
+    item.isCorrect = isCorrect;
+
+    // Record global progress immediately in Practice mode
+    if (session.mode === 'practice') {
+      this.recordQuestionOutcome(qObj.id, isCorrect);
+    }
+
+    this.saveState();
+    this.refreshQuizCard();
+  },
+
+  recordQuestionOutcome(qId, isCorrect) {
+    if (!this.state.progress[qId]) {
+      this.state.progress[qId] = { attempts: 0, correct: 0, lastStatus: null };
+    }
+    this.state.progress[qId].attempts += 1;
+    if (isCorrect) {
+      this.state.progress[qId].correct += 1;
+      this.state.progress[qId].lastStatus = 'correct';
+      // Remove from mistakes list once answered correctly
+      this.state.mistakes = this.state.mistakes.filter(id => id !== qId);
+    } else {
+      this.state.progress[qId].lastStatus = 'incorrect';
+      if (!this.state.mistakes.includes(qId)) {
+        this.state.mistakes.push(qId);
+      }
+    }
+  },
+
+  prevQuestion() {
+    const session = this.state.activeSession;
+    if (!session || session.currentIndex <= 0) return;
+    session.currentIndex -= 1;
+    this.saveState();
+    this.refreshQuizCard();
+  },
+
+  nextQuestion() {
+    const session = this.state.activeSession;
+    if (!session) return;
+    if (session.currentIndex < session.items.length - 1) {
+      session.currentIndex += 1;
+      this.saveState();
+      this.refreshQuizCard();
+    } else {
+      this.finishSession();
+    }
+  },
+
+  skipQuestion() {
+    const session = this.state.activeSession;
+    if (!session) return;
+    if (session.currentIndex < session.items.length - 1) {
+      session.currentIndex += 1;
+      this.saveState();
+      this.refreshQuizCard();
+    } else {
+      this.finishSession();
+    }
+  },
+
+  jumpToQuestion(idx) {
+    const session = this.state.activeSession;
+    if (!session || idx < 0 || idx >= session.items.length) return;
+    session.currentIndex = idx;
+    this.saveState();
+    this.refreshQuizCard();
+  },
+
+  exitQuiz() {
+    this.showModal(
+      "Exit Current Session?",
+      "Your progress in this session is automatically saved so you can resume it later from the Dashboard, or you can finish and grade it now.",
+      () => {
+        this.stopTimer();
+        this.saveState();
+        this.navigate('dashboard');
+      },
+      "Save & Exit"
+    );
+  },
+
+  finishSession() {
+    const session = this.state.activeSession;
+    if (!session) return;
+
+    // Evaluate all items (especially important for 'test' mode or skipped items)
+    let correctCount = 0;
+    let wrongIds = [];
+    const unitBreakdown = {};
+
+    session.items.forEach(item => {
+      const qObj = QUESTIONS_DB.find(q => q.id === item.qId);
+      if (!unitBreakdown[qObj.unit]) {
+        unitBreakdown[qObj.unit] = { total: 0, correct: 0 };
+      }
+      unitBreakdown[qObj.unit].total += 1;
+
+      if (item.selectedDisplayIdx !== null) {
+        const chosenOriginalIdx = item.optionOrder[item.selectedDisplayIdx];
+        const isCorrect = chosenOriginalIdx === qObj.ans;
+        item.isCorrect = isCorrect;
+
+        // If Test mode, record outcomes now
+        if (session.mode === 'test' && !item.submitted) {
+          this.recordQuestionOutcome(qObj.id, isCorrect);
+        }
+        item.submitted = true;
+
+        if (isCorrect) {
+          correctCount += 1;
+          unitBreakdown[qObj.unit].correct += 1;
+        } else {
+          wrongIds.push(qObj.id);
+        }
+      } else {
+        item.submitted = true;
+        item.isCorrect = false;
+        wrongIds.push(qObj.id);
+      }
+    });
+
+    const total = session.items.length;
+    const wrongCount = total - correctCount;
+    const accuracy = total > 0 ? Math.round((correctCount / total) * 100) : 0;
+    const score10 = total > 0 ? ((correctCount / total) * 10).toFixed(1) : "0.0";
+
+    const resultRecord = {
+      id: session.id,
+      title: session.title,
+      type: session.type,
+      unitId: session.unitId,
+      mode: session.mode,
+      date: new Date().toISOString(),
+      total,
+      correctCount,
+      wrongCount,
+      score10,
+      accuracy,
+      elapsedSeconds: session.elapsedSeconds,
+      unitBreakdown,
+      wrongIds,
+      itemsSnapshot: session.items
+    };
+
+    this.lastResult = resultRecord;
+    this.state.history.unshift(resultRecord);
+    if (this.state.history.length > 30) {
+      this.state.history = this.state.history.slice(0, 30);
+    }
+    this.state.activeSession = null;
+    this.stopTimer();
+    this.saveState();
+    this.navigate('results');
+  },
+
+  toggleExplanationSetting() {
+    this.state.settings.showExplanations = !this.state.settings.showExplanations;
+    this.saveState();
+    this.refreshQuizCard();
+  },
+
+  bindKeyboardShortcuts() {
+    document.addEventListener('keydown', (e) => {
+      if (this.currentView !== 'quiz' || !this.state.activeSession) return;
+      // Ignore if modal is open
+      if (!document.getElementById('custom-modal').classList.contains('hidden')) return;
+
+      const key = e.key.toUpperCase();
+      if (['A', 'B', 'C', 'D'].includes(key)) {
+        e.preventDefault();
+        const idx = key.charCodeAt(0) - 65;
+        this.selectOption(idx);
+      } else if (e.key === 'Enter') {
+        e.preventDefault();
+        const session = this.state.activeSession;
+        const item = session.items[session.currentIndex];
+        if (session.mode === 'practice') {
+          if (!item.submitted) {
+            this.submitCurrentAnswer();
+          } else {
+            this.nextQuestion();
+          }
+        } else {
+          this.nextQuestion();
+        }
+      } else if (e.key === 'ArrowRight') {
+        this.nextQuestion();
+      } else if (e.key === 'ArrowLeft') {
+        this.prevQuestion();
+      }
+    });
+  },
+
+  /**
+   * ==========================================================================
+   * VIEW RENDERERS
+   * ==========================================================================
+   */
+  getStats() {
+    const totalQuestions = QUESTIONS_DB.length; // 198
+    const attemptedIds = Object.keys(this.state.progress).map(Number);
+    const attemptedCount = attemptedIds.length;
+    let masteredCount = 0;
+    let totalAttempts = 0;
+    let totalCorrect = 0;
+
+    attemptedIds.forEach(id => {
+      const p = this.state.progress[id];
+      totalAttempts += p.attempts;
+      totalCorrect += p.correct;
+      if (p.lastStatus === 'correct') masteredCount += 1;
+    });
+
+    const accuracyRate = totalAttempts > 0 ? Math.round((totalCorrect / totalAttempts) * 100) : 0;
+
+    // Per-unit stats
+    const unitStats = UNITS_META.map(u => {
+      const uQuestions = QUESTIONS_DB.filter(q => q.unit === u.id);
+      const uTotal = uQuestions.length;
+      let uAttempted = 0;
+      let uCorrect = 0;
+      uQuestions.forEach(q => {
+        const p = this.state.progress[q.id];
+        if (p) {
+          uAttempted += 1;
+          if (p.lastStatus === 'correct') uCorrect += 1;
+        }
+      });
+      const pct = uTotal > 0 ? Math.round((uCorrect / uTotal) * 100) : 0;
+      return { ...u, total: uTotal, attempted: uAttempted, correct: uCorrect, pct };
+    });
+
+    const practicedUnits = unitStats.filter(u => u.attempted > 0);
+    let bestUnit = null;
+    let weakestUnit = null;
+
+    if (practicedUnits.length > 0) {
+      bestUnit = [...practicedUnits].sort((a, b) => b.pct - a.pct || b.correct - a.correct)[0];
+      weakestUnit = [...practicedUnits].sort((a, b) => a.pct - b.pct || a.correct - b.correct)[0];
+    }
+
+    return {
+      totalQuestions,
+      attemptedCount,
+      masteredCount,
+      accuracyRate,
+      mistakesCount: this.state.mistakes.length,
+      unitStats,
+      bestUnit,
+      weakestUnit
+    };
+  },
+
+  renderDashboard() {
+    const s = this.getStats();
+    const active = this.state.activeSession;
+
+    return `
+      <div class="space-y-6 animate-fade-in">
+        <!-- Resume Banner if Unfinished Session Exists -->
+        ${active ? `
+          <div class="bg-pastelOrange-50 dark:bg-pastelOrange-500/10 border border-pastelOrange-200 dark:border-pastelOrange-500/30 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-xs">
+            <div class="flex items-start gap-3.5">
+              <div class="w-10 h-10 rounded-xl bg-pastelOrange-100 dark:bg-pastelOrange-500/20 text-pastelOrange-600 dark:text-pastelOrange-300 flex items-center justify-center shrink-0 mt-0.5">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+              </div>
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-pastelOrange-600 dark:text-pastelOrange-400">Unfinished Session</span>
+                <h3 class="font-bold text-slate-900 dark:text-white text-base">${active.title}</h3>
+                <p class="text-xs text-slate-600 dark:text-slate-300 mt-0.5">Question ${active.currentIndex + 1} of ${active.items.length} · Mode: ${active.mode === 'practice' ? 'Practice' : 'Test'}</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-2.5 w-full sm:w-auto">
+              <button onclick="app.discardActiveSession()" class="flex-1 sm:flex-initial px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-pastelOrange-100/70 dark:hover:bg-slate-700">Discard</button>
+              <button onclick="app.resumeActiveSession()" class="flex-1 sm:flex-initial px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-pastelOrange-500 hover:bg-pastelOrange-600 text-white shadow-sm">Continue Practice →</button>
+            </div>
+          </div>
+        ` : ''}
+
+        <!-- Header & Quick Actions -->
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <h2 class="text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight">Learning Dashboard</h2>
+            <p class="text-sm text-slate-500 dark:text-slate-400 mt-0.5">Track your Office English contextual vocabulary mastery across all 16 units.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2.5">
+            <button onclick="app.navigate('units')" class="px-4 py-2.5 rounded-xl text-sm font-semibold bg-pastelBlue-500 hover:bg-pastelBlue-600 text-white shadow-sm">
+              Practice by Unit
+            </button>
+            <button onclick="app.navigate('all-setup')" class="px-4 py-2.5 rounded-xl text-sm font-semibold bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 shadow-2xs">
+              Mixed Practice
+            </button>
+            ${s.mistakesCount > 0 ? `
+              <button onclick="app.startMistakesPractice()" class="px-4 py-2.5 rounded-xl text-sm font-semibold bg-pastelOrange-100 hover:bg-pastelOrange-200 dark:bg-pastelOrange-500/20 dark:hover:bg-pastelOrange-500/30 text-pastelOrange-600 dark:text-pastelOrange-300">
+                Review Mistakes (${s.mistakesCount})
+              </button>
+            ` : ''}
+          </div>
+        </div>
+
+        <!-- 4 Core Stat Cards -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="bg-white dark:bg-slate-800 rounded-2xl p-5 border border-slate-200/80 dark:border-slate-700 shadow-2xs">
+            <p class="text-xs font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-400">Questions Practiced</p>
+            <div class="mt-2 flex items-baseline gap-2">
+              <span class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">${s.attemptedCount}</span>
+              <span class="text-sm font-medium text-slate-400">/ ${s.totalQuestions}</span>
+            </div>
+            <div class="w-full bg-slate-100 dark:bg-slate-700 h-1.5 rounded-full mt-3 overflow-hidden">
+              <div class="bg-pastelBlue-500 h-full rounded-full" style="width: ${Math.round((s.attemptedCount / s.totalQuestions) * 100)}%"></div>
+            </div>
+          </div>
+
+          <div class="bg-white dark:bg-slate-800 rounded-2xl p-5 border border-slate-200/80 dark:border-slate-700 shadow-2xs">
+            <p class="text-xs font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-400">Mastered Correctly</p>
+            <div class="mt-2 flex items-baseline gap-2">
+              <span class="text-2xl sm:text-3xl font-extrabold text-emerald-600 dark:text-emerald-400">${s.masteredCount}</span>
+              <span class="text-sm font-medium text-slate-400">items</span>
+            </div>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-2.5">${Math.round((s.masteredCount / s.totalQuestions) * 100)}% of total syllabus</p>
+          </div>
+
+          <div class="bg-white dark:bg-slate-800 rounded-2xl p-5 border border-slate-200/80 dark:border-slate-700 shadow-2xs">
+            <p class="text-xs font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-400">Accuracy Rate</p>
+            <div class="mt-2 flex items-baseline gap-2">
+              <span class="text-2xl sm:text-3xl font-extrabold text-pastelBlue-600 dark:text-pastelBlue-400">${s.accuracyRate}%</span>
+            </div>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-2.5">Across all submitted answers</p>
+          </div>
+
+          <div class="bg-white dark:bg-slate-800 rounded-2xl p-5 border border-slate-200/80 dark:border-slate-700 shadow-2xs">
+            <p class="text-xs font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-400">Needs Review</p>
+            <div class="mt-2 flex items-baseline gap-2">
+              <span class="text-2xl sm:text-3xl font-extrabold text-pastelOrange-500 dark:text-pastelOrange-400">${s.mistakesCount}</span>
+              <span class="text-sm font-medium text-slate-400">mistakes</span>
+            </div>
+            <button onclick="app.navigate('mistakes')" class="text-xs font-semibold text-pastelOrange-600 dark:text-pastelOrange-300 hover:underline mt-2.5 inline-block">Open review list →</button>
+          </div>
+        </div>
+
+        <!-- Insights: Highest Performing Unit & Unit Needing Improvement -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="bg-pastelBlue-50/70 dark:bg-pastelBlue-900/20 rounded-2xl p-5 border border-pastelBlue-200/70 dark:border-pastelBlue-800/60 flex items-center justify-between gap-4">
+            <div>
+              <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-semibold bg-pastelBlue-100 dark:bg-pastelBlue-800 text-pastelBlue-700 dark:text-pastelBlue-200 mb-2">Strongest Unit</span>
+              ${s.bestUnit ? `
+                <h3 class="font-bold text-slate-900 dark:text-white">Unit ${s.bestUnit.id}: ${s.bestUnit.name}</h3>
+                <p class="text-xs text-slate-600 dark:text-slate-300 mt-1">${s.bestUnit.correct}/${s.bestUnit.total} mastered (${s.bestUnit.pct}%)</p>
+              ` : `
+                <h3 class="font-semibold text-slate-700 dark:text-slate-300">No units practiced yet</h3>
+                <p class="text-xs text-slate-500 mt-1">Start any unit to see your strongest topic.</p>
+              `}
+            </div>
+            ${s.bestUnit ? `<button onclick="app.startUnitPractice(${s.bestUnit.id})" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-white dark:bg-slate-800 text-pastelBlue-600 dark:text-pastelBlue-300 border border-pastelBlue-200 dark:border-pastelBlue-700 hover:bg-pastelBlue-100 shrink-0">Practice</button>` : ''}
+          </div>
+
+          <div class="bg-pastelOrange-50/70 dark:bg-pastelOrange-500/10 rounded-2xl p-5 border border-pastelOrange-200/70 dark:border-pastelOrange-500/30 flex items-center justify-between gap-4">
+            <div>
+              <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-semibold bg-pastelOrange-100 dark:bg-pastelOrange-500/20 text-pastelOrange-600 dark:text-pastelOrange-300 mb-2">Needs Improvement</span>
+              ${s.weakestUnit ? `
+                <h3 class="font-bold text-slate-900 dark:text-white">Unit ${s.weakestUnit.id}: ${s.weakestUnit.name}</h3>
+                <p class="text-xs text-slate-600 dark:text-slate-300 mt-1">${s.weakestUnit.correct}/${s.weakestUnit.total} mastered (${s.weakestUnit.pct}%)</p>
+              ` : `
+                <h3 class="font-semibold text-slate-700 dark:text-slate-300">Not enough data yet</h3>
+                <p class="text-xs text-slate-500 mt-1">Complete a quiz to identify weak areas.</p>
+              `}
+            </div>
+            ${s.weakestUnit ? `<button onclick="app.startUnitPractice(${s.weakestUnit.id})" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-white dark:bg-slate-800 text-pastelOrange-600 dark:text-pastelOrange-300 border border-pastelOrange-200 dark:border-pastelOrange-500/40 hover:bg-pastelOrange-100 shrink-0">Improve</button>` : ''}
+          </div>
+        </div>
+
+        <!-- Unit 1-16 Progress Overview -->
+        <div class="bg-white dark:bg-slate-800 rounded-2xl p-5 sm:p-6 border border-slate-200/80 dark:border-slate-700 shadow-2xs">
+          <div class="flex items-center justify-between mb-4">
+            <div>
+              <h3 class="font-bold text-lg text-slate-900 dark:text-white">Progress by Unit (Units 1–16)</h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Click any unit card to launch contextual practice immediately.</p>
+            </div>
+            <button onclick="app.navigate('coverage')" class="text-xs font-semibold text-pastelBlue-600 dark:text-pastelBlue-400 hover:underline">Detailed Vocabulary Coverage →</button>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            ${s.unitStats.map(u => `
+              <div onclick="app.startUnitPractice(${u.id})" class="group cursor-pointer p-3.5 rounded-xl border border-slate-200/80 dark:border-slate-700 hover:border-pastelBlue-400 dark:hover:border-pastelBlue-500 bg-slate-50/50 dark:bg-slate-800/50 hover:bg-pastelBlue-50/50 dark:hover:bg-pastelBlue-900/20 transition-all">
+                <div class="flex items-center justify-between text-xs mb-1">
+                  <span class="font-bold text-pastelBlue-600 dark:text-pastelBlue-400">UNIT ${u.id}</span>
+                  <span class="font-semibold text-slate-600 dark:text-slate-300">${u.correct}/${u.total}</span>
+                </div>
+                <h4 class="font-semibold text-sm text-slate-800 dark:text-slate-100 truncate group-hover:text-pastelBlue-700 dark:group-hover:text-pastelBlue-300">${u.name}</h4>
+                <div class="w-full bg-slate-200/80 dark:bg-slate-700 h-1.5 rounded-full mt-2.5 overflow-hidden">
+                  <div class="bg-pastelBlue-500 h-full rounded-full transition-all" style="width: ${u.pct}%"></div>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+
+        <!-- Recent Practice History & Data Reset -->
+        <div class="bg-white dark:bg-slate-800 rounded-2xl p-5 sm:p-6 border border-slate-200/80 dark:border-slate-700 shadow-2xs">
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="font-bold text-lg text-slate-900 dark:text-white">Recent Practice History</h3>
+            <button onclick="app.confirmResetAllData()" class="text-xs font-semibold text-rose-500 hover:text-rose-600 hover:underline">Reset All Learning Data</button>
+          </div>
+
+          ${this.state.history.length === 0 ? `
+            <div class="text-center py-8 text-slate-400 dark:text-slate-500 text-sm">
+              No completed practice sessions yet. Choose a Unit or Mixed Practice to begin!
+            </div>
+          ` : `
+            <div class="divide-y divide-slate-100 dark:divide-slate-700/70">
+              ${this.state.history.slice(0, 8).map(h => `
+                <div class="py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                  <div>
+                    <p class="font-semibold text-sm text-slate-800 dark:text-slate-100">${h.title}</p>
+                    <p class="text-xs text-slate-400">${new Date(h.date).toLocaleString()} · ${h.mode === 'practice' ? 'Practice Mode' : 'Test Mode'} · Time: ${this.formatTime(h.elapsedSeconds)}</p>
+                  </div>
+                  <div class="flex items-center gap-3">
+                    <span class="px-2.5 py-1 rounded-lg text-xs font-bold ${h.accuracy >= 80 ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300' : h.accuracy >= 50 ? 'bg-pastelBlue-100 text-pastelBlue-700 dark:bg-pastelBlue-900/40 dark:text-pastelBlue-300' : 'bg-pastelOrange-100 text-pastelOrange-600 dark:bg-pastelOrange-500/20 dark:text-pastelOrange-300'}">
+                      ${h.correctCount}/${h.total} (${h.accuracy}%) · ${h.score10}/10
+                    </span>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          `}
+        </div>
+      </div>
+    `;
+  },
+
+  confirmResetAllData() {
+    this.showModal(
+      "Reset All Progress & History?",
+      "This will permanently erase all your mastered questions, mistake lists, and session history from LocalStorage. This action cannot be undone.",
+      () => {
+        const keepDark = this.state.darkMode;
+        this.state = JSON.parse(JSON.stringify(defaultState));
+        this.state.darkMode = keepDark;
+        this.saveState();
+        this.navigate('dashboard');
+        this.showToast("All learning data has been reset.");
+      },
+      "Reset Everything",
+      true
+    );
+  },
+
+  renderUnitsSelection() {
+    const s = this.getStats();
+    return `
+      <div class="space-y-6 animate-fade-in">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h2 class="text-2xl font-extrabold text-slate-900 dark:text-white">Practice by Unit</h2>
+            <p class="text-sm text-slate-500 dark:text-slate-400">Select any of the 16 Office English units to practice all contextual questions in order or shuffled.</p>
+          </div>
+          <div class="flex items-center gap-2 bg-white dark:bg-slate-800 px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700">
+            <input type="checkbox" id="unit-shuffle-opt" ${this.state.settings.shuffleOptions ? 'checked' : ''} onchange="app.state.settings.shuffleOptions = this.checked; app.saveState();" class="rounded text-pastelBlue-500 focus:ring-pastelBlue-500">
+            <label for="unit-shuffle-opt" class="text-xs font-medium text-slate-700 dark:text-slate-300 cursor-pointer">Shuffle A/B/C/D options</label>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          ${s.unitStats.map(u => `
+            <div class="bg-white dark:bg-slate-800 rounded-2xl p-5 border border-slate-200/80 dark:border-slate-700 shadow-2xs flex flex-col justify-between gap-4">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-1.5">
+                  <span class="px-2.5 py-0.5 rounded-lg text-xs font-bold bg-pastelBlue-100 dark:bg-pastelBlue-900/50 text-pastelBlue-700 dark:text-pastelBlue-300">UNIT ${u.id}</span>
+                  <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">${u.total} questions · ${u.pct}% mastered</span>
+                </div>
+                <h3 class="text-lg font-bold text-slate-900 dark:text-white">${u.name}</h3>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">${u.vi}</p>
+                <div class="w-full bg-slate-100 dark:bg-slate-700 h-2 rounded-full mt-3 overflow-hidden">
+                  <div class="bg-pastelBlue-500 h-full rounded-full" style="width: ${u.pct}%"></div>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-2.5 pt-1">
+                <button onclick="app.startUnitPractice(${u.id}, false)" class="flex-1 py-2.5 px-4 rounded-xl text-xs sm:text-sm font-semibold bg-pastelBlue-500 hover:bg-pastelBlue-600 text-white shadow-2xs">
+                  Start Sequential
+                </button>
+                <button onclick="app.startUnitPractice(${u.id}, true)" class="py-2.5 px-4 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-slate-700 dark:hover:bg-slate-600 text-slate-700 dark:text-slate-200">
+                  Shuffle
+                </button>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    `;
+  },
+
+  renderAllUnitsSetup() {
+    const st = this.state.settings;
+    return `
+      <div class="max-w-2xl mx-auto space-y-6 animate-fade-in">
+        <div>
+          <h2 class="text-2xl font-extrabold text-slate-900 dark:text-white">All Units Practice & Mock Test</h2>
+          <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Practice across all 198 contextual questions with balanced coverage from Units 1 to 16.</p>
+        </div>
+
+        <div class="bg-white dark:bg-slate-800 rounded-2xl p-6 border border-slate-200 dark:border-slate-700 shadow-xs space-y-5">
+          <!-- Number of Questions -->
+          <div>
+            <label class="block text-sm font-bold text-slate-800 dark:text-slate-200 mb-2">Number of Questions</label>
+            <select id="all-count-select" class="w-full rounded-xl border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-700/70 px-4 py-3 text-sm font-medium text-slate-900 dark:text-white focus:outline-none focus:border-pastelBlue-500">
+              <option value="20">20 Questions (Quick Review)</option>
+              <option value="40" selected>40 Questions (Standard Exam Simulation)</option>
+              <option value="60">60 Questions (Extended Practice)</option>
+              <option value="100">100 Questions (Deep Marathon)</option>
+              <option value="all">All 198 Questions (Complete Bank)</option>
+            </select>
+          </div>
+
+          <!-- Mode Selection -->
+          <div>
+            <label class="block text-sm font-bold text-slate-800 dark:text-slate-200 mb-2">Session Mode</label>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <label class="cursor-pointer flex items-start gap-3 p-3.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-pastelBlue-400 bg-slate-50/50 dark:bg-slate-800">
+                <input type="radio" name="all-mode" value="practice" ${st.mode === 'practice' ? 'checked' : ''} class="mt-1 text-pastelBlue-500">
+                <div>
+                  <span class="block text-sm font-bold text-slate-900 dark:text-white">Practice Mode</span>
+                  <span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">Instant feedback & contextual explanation after each answer.</span>
+                </div>
+              </label>
+
+              <label class="cursor-pointer flex items-start gap-3 p-3.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-pastelBlue-400 bg-slate-50/50 dark:bg-slate-800">
+                <input type="radio" name="all-mode" value="test" ${st.mode === 'test' ? 'checked' : ''} class="mt-1 text-pastelBlue-500">
+                <div>
+                  <span class="block text-sm font-bold text-slate-900 dark:text-white">Exam / Test Mode</span>
+                  <span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">No answers revealed until you complete and submit the test.</span>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <!-- Toggles -->
+          <div class="space-y-3 pt-1">
+            <label class="flex items-center justify-between p-3 rounded-xl bg-slate-50 dark:bg-slate-700/40 cursor-pointer">
+              <span class="text-sm font-medium text-slate-700 dark:text-slate-200">Shuffle Question Order</span>
+              <input type="checkbox" id="all-shuffle-q" ${st.shuffleQuestions ? 'checked' : ''} class="w-4 h-4 rounded text-pastelBlue-500">
+            </label>
+
+            <label class="flex items-center justify-between p-3 rounded-xl bg-slate-50 dark:bg-slate-700/40 cursor-pointer">
+              <span class="text-sm font-medium text-slate-700 dark:text-slate-200">Shuffle Answer Choices (A, B, C, D)</span>
+              <input type="checkbox" id="all-shuffle-opt" ${st.shuffleOptions ? 'checked' : ''} class="w-4 h-4 rounded text-pastelBlue-500">
+            </label>
+
+            <label class="flex items-center justify-between p-3 rounded-xl bg-slate-50 dark:bg-slate-700/40 cursor-pointer">
+              <span class="text-sm font-medium text-slate-700 dark:text-slate-200">Show Session Timer</span>
+              <input type="checkbox" id="all-timer" ${st.timerEnabled ? 'checked' : ''} class="w-4 h-4 rounded text-pastelBlue-500">
+            </label>
+          </div>
+
+          <button onclick="app.startAllUnitsPractice()" class="w-full py-3.5 rounded-xl font-bold text-sm sm:text-base bg-pastelBlue-500 hover:bg-pastelBlue-600 text-white shadow-sm">
+            Start Session →
+          </button>
+        </div>
+      </div>
+    `;
+  },
+
+  renderMistakesView() {
+    const mistakeQuestions = this.state.mistakes
+      .map(id => QUESTIONS_DB.find(q => q.id === id))
+      .filter(Boolean);
+
+    return `
+      <div class="space-y-6 animate-fade-in">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h2 class="text-2xl font-extrabold text-slate-900 dark:text-white">Mistakes Review (${mistakeQuestions.length})</h2>
+            <p class="text-sm text-slate-500 dark:text-slate-400">Questions you answered incorrectly are saved here automatically until you master them.</p>
+          </div>
+
+          ${mistakeQuestions.length > 0 ? `
+            <div class="flex items-center gap-2.5">
+              <button onclick="app.confirmResetMistakes()" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100">
+                Reset Mistakes
+              </button>
+              <button onclick="app.startMistakesPractice()" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-pastelOrange-500 hover:bg-pastelOrange-600 text-white shadow-sm">
+                Practice All Mistakes (${mistakeQuestions.length})
+              </button>
+            </div>
+          ` : ''}
+        </div>
+
+        ${mistakeQuestions.length === 0 ? `
+          <div class="bg-white dark:bg-slate-800 rounded-2xl p-10 text-center border border-slate-200 dark:border-slate-700">
+            <div class="w-14 h-14 rounded-2xl bg-emerald-100 dark:bg-emerald-900/40 text-emerald-600 dark:text-emerald-300 flex items-center justify-center mx-auto mb-3 text-2xl font-bold">✓</div>
+            <h3 class="text-lg font-bold text-slate-900 dark:text-white">Zero Mistakes Pending!</h3>
+            <p class="text-sm text-slate-500 dark:text-slate-400 mt-1 max-w-md mx-auto">Every question you've practiced so far has been answered correctly, or you haven't made any mistakes yet.</p>
+            <button onclick="app.navigate('units')" class="mt-5 px-5 py-2.5 rounded-xl text-sm font-semibold bg-pastelBlue-500 hover:bg-pastelBlue-600 text-white">Continue Practicing</button>
+          </div>
+        ` : `
+          <div class="space-y-3">
+            ${mistakeQuestions.map(q => {
+              const uMeta = UNITS_META.find(u => u.id === q.unit);
+              return `
+                <div class="bg-white dark:bg-slate-800 rounded-2xl p-5 border border-slate-200/80 dark:border-slate-700 shadow-2xs">
+                  <div class="flex items-center justify-between gap-2 mb-2">
+                    <span class="text-xs font-bold text-pastelOrange-600 dark:text-pastelOrange-400">Question #${q.id} · Unit ${q.unit}: ${uMeta.name}</span>
+                    <span class="px-2 py-0.5 rounded-md text-xs font-medium bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300">Target: ${q.target}</span>
+                  </div>
+                  <p class="text-sm sm:text-base font-medium text-slate-800 dark:text-slate-100">${q.q}</p>
+                  <div class="mt-3 pt-3 border-t border-slate-100 dark:border-slate-700/70 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+                    <span class="text-emerald-600 dark:text-emerald-400 font-semibold">Correct Answer: ${String.fromCharCode(65 + q.ans)}. ${q.options[q.ans]}</span>
+                    <span class="text-slate-500 dark:text-slate-400">${q.exp}</span>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        `}
+      </div>
+    `;
+  },
+
+  confirmResetMistakes() {
+    this.showModal(
+      "Clear Mistakes List?",
+      "Are you sure you want to clear all saved mistakes from your review list?",
+      () => {
+        this.state.mistakes = [];
+        this.saveState();
+        this.navigate('mistakes');
+        this.showToast("Mistakes list cleared.");
+      },
+      "Reset Mistakes",
+      true
+    );
+  },
+
+  renderCoverageView() {
+    const s = this.getStats();
+    return `
+      <div class="space-y-6 animate-fade-in">
+        <div>
+          <h2 class="text-2xl font-extrabold text-slate-900 dark:text-white">Vocabulary Coverage (Units 1–16)</h2>
+          <p class="text-sm text-slate-500 dark:text-slate-400">Monitor every target word and phrase tested across all 198 contextual questions.</p>
+        </div>
+
+        <!-- Legend -->
+        <div class="flex flex-wrap items-center gap-4 text-xs font-medium bg-white dark:bg-slate-800 p-3.5 rounded-xl border border-slate-200 dark:border-slate-700">
+          <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-emerald-500 inline-block"></span> Mastered (Answered Correctly)</span>
+          <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-pastelOrange-500 inline-block"></span> Needs Review (Last Attempt Incorrect)</span>
+          <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-slate-300 dark:bg-slate-600 inline-block"></span> Not Yet Practiced</span>
+        </div>
+
+        <div class="space-y-4">
+          ${s.unitStats.map(u => {
+            const unitQs = QUESTIONS_DB.filter(q => q.unit === u.id);
+            return `
+              <div class="bg-white dark:bg-slate-800 rounded-2xl p-5 border border-slate-200/80 dark:border-slate-700 shadow-2xs">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+                  <div>
+                    <h3 class="font-bold text-base text-slate-900 dark:text-white">Unit ${u.id}: ${u.name} <span class="text-xs font-normal text-slate-400">(${u.vi})</span></h3>
+                  </div>
+                  <div class="flex items-center gap-3">
+                    <span class="text-xs font-semibold text-slate-600 dark:text-slate-300">${u.correct}/${u.total} Mastered (${u.pct}%)</span>
+                    <button onclick="app.startUnitPractice(${u.id})" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-pastelBlue-50 dark:bg-pastelBlue-900/40 text-pastelBlue-600 dark:text-pastelBlue-300 hover:bg-pastelBlue-100">Practice Unit</button>
+                  </div>
+                </div>
+
+                <div class="flex flex-wrap gap-2">
+                  ${unitQs.map(q => {
+                    const p = this.state.progress[q.id];
+                    let badgeStyle = "bg-slate-100 dark:bg-slate-700/70 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-600";
+                    if (p) {
+                      if (p.lastStatus === 'correct') {
+                        badgeStyle = "bg-emerald-50 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800";
+                      } else {
+                        badgeStyle = "bg-pastelOrange-50 dark:bg-pastelOrange-500/20 text-pastelOrange-600 dark:text-pastelOrange-300 border-pastelOrange-200 dark:border-pastelOrange-500/40";
+                      }
+                    }
+                    return `
+                      <span title="Q#${q.id}: ${q.q}" class="px-2.5 py-1 rounded-lg text-xs font-medium border ${badgeStyle}">
+                        <span class="opacity-60 mr-1">#${q.id}</span>${q.target}
+                      </span>
+                    `;
+                  }).join('')}
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      </div>
+    `;
+  },
+
+  /**
+   * ==========================================================================
+   * QUIZ / PRACTICE INTERFACE RENDERER
+   * ==========================================================================
+   */
+  renderQuizView() {
+    const session = this.state.activeSession;
+    if (!session) {
+      return `<div class="text-center py-12"><button onclick="app.navigate('dashboard')" class="px-4 py-2 rounded-xl bg-pastelBlue-500 text-white">Back to Dashboard</button></div>`;
+    }
+
+    return `
+      <div id="quiz-container" class="max-w-3xl mx-auto space-y-5 animate-fade-in">
+        ${this.buildQuizInnerHTML()}
+      </div>
+    `;
+  },
+
+  refreshQuizCard() {
+    const container = document.getElementById('quiz-container');
+    if (container) {
+      container.innerHTML = this.buildQuizInnerHTML();
+    }
+  },
+
+  buildQuizInnerHTML() {
+    const session = this.state.activeSession;
+    const idx = session.currentIndex;
+    const total = session.items.length;
+    const item = session.items[idx];
+    const qObj = QUESTIONS_DB.find(q => q.id === item.qId);
+    const unitMeta = UNITS_META.find(u => u.id === qObj.unit);
+    const progressPct = Math.round(((idx + 1) / total) * 100);
+    const isPractice = session.mode === 'practice';
+    const isSubmitted = item.submitted && isPractice;
+
+    return `
+      <!-- Top Session Header -->
+      <div class="bg-white dark:bg-slate-800 rounded-2xl p-4 sm:p-5 border border-slate-200/80 dark:border-slate-700 shadow-2xs">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div class="flex items-center gap-2">
+            <span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-pastelBlue-100 dark:bg-pastelBlue-900/50 text-pastelBlue-700 dark:text-pastelBlue-300">
+              Unit ${unitMeta.id} — ${unitMeta.name}
+            </span>
+            <span class="text-xs font-semibold text-slate-400">Original Q#${qObj.id}</span>
+          </div>
+
+          <div class="flex items-center gap-2">
+            ${session.timerEnabled ? `
+              <span class="px-2.5 py-1 rounded-lg text-xs font-mono font-bold bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200">
+                ⏱ <span id="quiz-timer-display">${this.formatTime(session.elapsedSeconds)}</span>
+              </span>
+            ` : ''}
+            ${isPractice ? `
+              <button onclick="app.toggleExplanationSetting()" title="Toggle Explanations" class="px-2.5 py-1 rounded-lg text-xs font-semibold border ${this.state.settings.showExplanations ? 'bg-pastelBlue-50 border-pastelBlue-200 text-pastelBlue-700 dark:bg-pastelBlue-900/30 dark:border-pastelBlue-700 dark:text-pastelBlue-300' : 'bg-slate-50 border-slate-200 text-slate-500 dark:bg-slate-700 dark:border-slate-600 dark:text-slate-400'}">
+                Exp: ${this.state.settings.showExplanations ? 'ON' : 'OFF'}
+              </button>
+            ` : ''}
+            <button onclick="app.exitQuiz()" class="px-3 py-1 rounded-lg text-xs font-semibold text-slate-500 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-900/20">
+              Exit
+            </button>
+          </div>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="flex items-center justify-between text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1.5">
+          <span>Question ${idx + 1} of ${total}</span>
+          <span>${progressPct}%</span>
+        </div>
+        <div class="w-full bg-slate-100 dark:bg-slate-700 h-2 rounded-full overflow-hidden">
+          <div class="bg-pastelBlue-500 h-full rounded-full transition-all duration-300" style="width: ${progressPct}%"></div>
+        </div>
+      </div>
+
+      <!-- Question Card -->
+      <div class="bg-white dark:bg-slate-800 rounded-2xl p-5 sm:p-7 border border-slate-200/80 dark:border-slate-700 shadow-xs">
+        <div class="mb-6">
+          <span class="inline-block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Choose the best word or phrase to complete the sentence</span>
+          <h3 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white leading-relaxed">
+            ${qObj.q}
+          </h3>
+        </div>
+
+        <!-- 4 Options (A, B, C, D) -->
+        <div class="space-y-3">
+          ${item.optionOrder.map((origIdx, dispIdx) => {
+            const letter = String.fromCharCode(65 + dispIdx);
+            const optionText = qObj.options[origIdx];
+            const isSelected = item.selectedDisplayIdx === dispIdx;
+            const isActualCorrect = origIdx === qObj.ans;
+
+            let cardClasses = "border-slate-200 dark:border-slate-700 hover:border-pastelBlue-400 dark:hover:border-pastelBlue-500 bg-slate-50/50 dark:bg-slate-800/80";
+            let badgeClasses = "bg-white dark:bg-slate-700 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-600";
+            let statusIcon = "";
+
+            if (!isSubmitted) {
+              if (isSelected) {
+                cardClasses = "border-pastelBlue-500 bg-pastelBlue-50/80 dark:bg-pastelBlue-900/30 ring-2 ring-pastelBlue-500/20";
+                badgeClasses = "bg-pastelBlue-500 text-white border-pastelBlue-500";
+              }
+            } else {
+              // Submitted in Practice Mode -> Lock & Show Result
+              if (isActualCorrect) {
+                cardClasses = "border-emerald-500 bg-emerald-50/80 dark:bg-emerald-900/25";
+                badgeClasses = "bg-emerald-500 text-white border-emerald-500";
+                statusIcon = `<span class="text-emerald-600 dark:text-emerald-400 font-bold text-sm ml-auto">✓ Correct</span>`;
+              } else if (isSelected && !isActualCorrect) {
+                cardClasses = "border-rose-500 bg-rose-50/80 dark:bg-rose-900/25";
+                badgeClasses = "bg-rose-500 text-white border-rose-500";
+                statusIcon = `<span class="text-rose-600 dark:text-rose-400 font-bold text-sm ml-auto">✕ Incorrect</span>`;
+              } else {
+                cardClasses = "border-slate-200/60 dark:border-slate-700/60 opacity-60";
+              }
+            }
+
+            return `
+              <button
+                type="button"
+                ${isSubmitted ? 'disabled' : ''}
+                onclick="app.selectOption(${dispIdx})"
+                class="option-card w-full text-left p-3.5 sm:p-4 rounded-xl border flex items-center gap-3.5 ${cardClasses}"
+              >
+                <span class="w-8 h-8 rounded-lg border flex items-center justify-center font-bold text-sm shrink-0 ${badgeClasses}">
+                  ${letter}
+                </span>
+                <span class="font-medium text-sm sm:text-base text-slate-800 dark:text-slate-100">${optionText}</span>
+                ${statusIcon}
+              </button>
+            `;
+          }).join('')}
+        </div>
+
+        <!-- Feedback & Contextual Explanation Box (Only after submit in Practice mode) -->
+        ${isSubmitted ? `
+          <div class="mt-6 p-4 rounded-xl border animate-fade-in ${item.isCorrect ? 'bg-emerald-50/70 dark:bg-emerald-900/20 border-emerald-200 dark:border-emerald-800' : 'bg-pastelOrange-50 dark:bg-pastelOrange-500/10 border-pastelOrange-200 dark:border-pastelOrange-500/30'}">
+            <div class="flex items-center gap-2 font-bold text-sm ${item.isCorrect ? 'text-emerald-700 dark:text-emerald-300' : 'text-pastelOrange-600 dark:text-pastelOrange-300'}">
+              <span>${item.isCorrect ? '🎉 Correct!' : '💡 Incorrect'}</span>
+              <span>· Answer: ${String.fromCharCode(65 + item.optionOrder.indexOf(qObj.ans))}. ${qObj.options[qObj.ans]}</span>
+            </div>
+            ${this.state.settings.showExplanations ? `
+              <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 mt-2 leading-relaxed">
+                ${qObj.exp}
+              </p>
+            ` : ''}
+          </div>
+        ` : ''}
+      </div>
+
+      <!-- Navigation & Action Controls -->
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2">
+          <button
+            onclick="app.prevQuestion()"
+            ${idx === 0 ? 'disabled' : ''}
+            class="px-4 py-2.5 rounded-xl text-sm font-semibold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 disabled:opacity-40 disabled:pointer-events-none"
+          >
+            ← Previous
+          </button>
+          <button
+            onclick="app.skipQuestion()"
+            class="px-4 py-2.5 rounded-xl text-sm font-semibold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-500 dark:text-slate-400 hover:bg-slate-100"
+          >
+            Skip
+          </button>
+        </div>
+
+        <div class="flex items-center gap-2.5">
+          ${isPractice && !isSubmitted ? `
+            <button
+              onclick="app.submitCurrentAnswer()"
+              class="px-5 py-2.5 rounded-xl text-sm font-bold bg-pastelBlue-500 hover:bg-pastelBlue-600 text-white shadow-sm"
+            >
+              Submit / Check Answer
+            </button>
+          ` : `
+            <button
+              onclick="app.nextQuestion()"
+              class="px-5 py-2.5 rounded-xl text-sm font-bold bg-pastelBlue-500 hover:bg-pastelBlue-600 text-white shadow-sm"
+            >
+              ${idx === total - 1 ? 'Finish & View Results ✓' : 'Next Question →'}
+            </button>
+          `}
+        </div>
+      </div>
+
+      <!-- Quick Question Navigator Dots -->
+      <div class="bg-white dark:bg-slate-800 rounded-2xl p-4 border border-slate-200/80 dark:border-slate-700">
+        <div class="flex items-center justify-between mb-2.5">
+          <span class="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Question Navigator</span>
+          <button onclick="app.finishSession()" class="text-xs font-bold text-pastelBlue-600 dark:text-pastelBlue-400 hover:underline">Finish Session Now</button>
+        </div>
+        <div class="flex flex-wrap gap-1.5 max-h-32 overflow-y-auto pr-1">
+          ${session.items.map((it, i) => {
+            let dotClass = "bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-600";
+            if (i === idx) {
+              dotClass = "ring-2 ring-pastelBlue-500 font-extrabold bg-pastelBlue-100 dark:bg-pastelBlue-900/50 text-pastelBlue-700 dark:text-pastelBlue-200 border-pastelBlue-400";
+            } else if (isPractice && it.submitted) {
+              dotClass = it.isCorrect
+                ? "bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300 border-emerald-300 dark:border-emerald-700"
+                : "bg-rose-100 dark:bg-rose-900/40 text-rose-700 dark:text-rose-300 border-rose-300 dark:border-rose-700";
+            } else if (it.selectedDisplayIdx !== null) {
+              dotClass = "bg-pastelBlue-50 dark:bg-pastelBlue-900/30 text-pastelBlue-600 dark:text-pastelBlue-300 border-pastelBlue-200 dark:border-pastelBlue-700";
+            }
+            return `
+              <button onclick="app.jumpToQuestion(${i})" class="w-8 h-8 rounded-lg text-xs font-semibold border flex items-center justify-center ${dotClass}">
+                ${i + 1}
+              </button>
+            `;
+          }).join('')}
+        </div>
+      </div>
+    `;
+  },
+
+  /**
+   * ==========================================================================
+   * RESULTS SUMMARY VIEW
+   * ==========================================================================
+   */
+  renderResultsView() {
+    const res = this.lastResult || this.state.history[0];
+    if (!res) {
+      return `<div class="text-center py-12"><button onclick="app.navigate('dashboard')" class="px-4 py-2 rounded-xl bg-pastelBlue-500 text-white">Back to Dashboard</button></div>`;
+    }
+
+    const wrongQuestions = res.wrongIds.map(id => QUESTIONS_DB.find(q => q.id === id)).filter(Boolean);
+    const unitEntries = Object.entries(res.unitBreakdown);
+
+    return `
+      <div class="max-w-4xl mx-auto space-y-6 animate-fade-in">
+        <!-- Score Hero Card -->
+        <div class="bg-white dark:bg-slate-800 rounded-2xl p-6 sm:p-8 border border-slate-200 dark:border-slate-700 shadow-xs text-center">
+          <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-pastelBlue-100 dark:bg-pastelBlue-900/50 text-pastelBlue-700 dark:text-pastelBlue-300 mb-3">
+            Session Completed · ${res.title}
+          </span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white">
+            ${res.score10} <span class="text-lg font-semibold text-slate-400">/ 10 pts</span>
+          </h2>
+          <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Accuracy: <strong class="text-slate-800 dark:text-slate-200">${res.accuracy}%</strong> · Time Taken: <strong class="text-slate-800 dark:text-slate-200">${this.formatTime(res.elapsedSeconds)}</strong></p>
+
+          <div class="grid grid-cols-3 gap-3 max-w-md mx-auto mt-6">
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-700/50">
+              <span class="block text-xs text-slate-400 font-semibold">Total</span>
+              <span class="text-xl font-extrabold text-slate-800 dark:text-white">${res.total}</span>
+            </div>
+            <div class="p-3 rounded-xl bg-emerald-50 dark:bg-emerald-900/25">
+              <span class="block text-xs text-emerald-600 dark:text-emerald-400 font-semibold">Correct</span>
+              <span class="text-xl font-extrabold text-emerald-600 dark:text-emerald-400">${res.correctCount}</span>
+            </div>
+            <div class="p-3 rounded-xl bg-rose-50 dark:bg-rose-900/25">
+              <span class="block text-xs text-rose-600 dark:text-rose-400 font-semibold">Incorrect</span>
+              <span class="text-xl font-extrabold text-rose-600 dark:text-rose-400">${res.wrongCount}</span>
+            </div>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="flex flex-wrap items-center justify-center gap-3 mt-7">
+            ${wrongQuestions.length > 0 ? `
+              <button onclick="app.retryWrongFromLastResult()" class="px-5 py-2.5 rounded-xl text-sm font-bold bg-pastelOrange-500 hover:bg-pastelOrange-600 text-white shadow-sm">
+                Review Incorrect Answers (${wrongQuestions.length})
+              </button>
+            ` : ''}
+            <button onclick="app.retakeLastResult()" class="px-5 py-2.5 rounded-xl text-sm font-bold bg-pastelBlue-500 hover:bg-pastelBlue-600 text-white shadow-sm">
+              Retake Test
+            </button>
+            <button onclick="app.navigate('dashboard')" class="px-5 py-2.5 rounded-xl text-sm font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-slate-700 dark:hover:bg-slate-600 text-slate-700 dark:text-slate-200">
+              Back to Dashboard
+            </button>
+          </div>
+        </div>
+
+        <!-- Performance by Unit in this Session -->
+        <div class="bg-white dark:bg-slate-800 rounded-2xl p-6 border border-slate-200 dark:border-slate-700 shadow-2xs">
+          <h3 class="font-bold text-base text-slate-900 dark:text-white mb-4">Results Breakdown by Unit</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            ${unitEntries.map(([uId, stat]) => {
+              const uMeta = UNITS_META.find(u => u.id === Number(uId));
+              const pct = Math.round((stat.correct / stat.total) * 100);
+              return `
+                <div class="p-3.5 rounded-xl border border-slate-200/80 dark:border-slate-700 flex items-center justify-between gap-3">
+                  <div class="min-w-0">
+                    <span class="text-xs font-bold text-pastelBlue-600 dark:text-pastelBlue-400">Unit ${uId}</span>
+                    <p class="text-sm font-semibold text-slate-800 dark:text-slate-100 truncate">${uMeta ? uMeta.name : ''}</p>
+                  </div>
+                  <span class="px-2.5 py-1 rounded-lg text-xs font-bold shrink-0 ${pct >= 80 ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300' : 'bg-slate-100 text-slate-700 dark:bg-slate-700 dark:text-slate-200'}">
+                    ${stat.correct}/${stat.total} (${pct}%)
+                  </span>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+
+        <!-- List of Incorrect Questions -->
+        ${wrongQuestions.length > 0 ? `
+          <div class="bg-white dark:bg-slate-800 rounded-2xl p-6 border border-slate-200 dark:border-slate-700 shadow-2xs space-y-4">
+            <h3 class="font-bold text-base text-rose-600 dark:text-rose-400">Incorrect / Skipped Questions (${wrongQuestions.length})</h3>
+            <div class="space-y-3">
+              ${wrongQuestions.map(q => {
+                const snap = res.itemsSnapshot ? res.itemsSnapshot.find(s => s.qId === q.id) : null;
+                let userChoiceText = "Skipped";
+                if (snap && snap.selectedDisplayIdx !== null) {
+                  const origChosen = snap.optionOrder[snap.selectedDisplayIdx];
+                  userChoiceText = `${String.fromCharCode(65 + origChosen)}. ${q.options[origChosen]}`;
+                }
+                return `
+                  <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-700/40 border border-slate-200/70 dark:border-slate-700">
+                    <div class="text-xs font-bold text-slate-400 mb-1">Question #${q.id} · Unit ${q.unit}</div>
+                    <p class="text-sm font-semibold text-slate-900 dark:text-white">${q.q}</p>
+                    <div class="mt-2.5 grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+                      <div class="text-rose-600 dark:text-rose-400 font-medium">Your answer: ${userChoiceText}</div>
+                      <div class="text-emerald-600 dark:text-emerald-400 font-semibold">Correct answer: ${String.fromCharCode(65 + q.ans)}. ${q.options[q.ans]}</div>
+                    </div>
+                    <p class="text-xs text-slate-600 dark:text-slate-300 mt-2 pt-2 border-t border-slate-200/60 dark:border-slate-600/60">${q.exp}</p>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        ` : ''}
+      </div>
+    `;
+  },
+
+  retryWrongFromLastResult() {
+    const res = this.lastResult || this.state.history[0];
+    if (!res || !res.wrongIds || res.wrongIds.length === 0) return;
+    this.startSession({
+      title: `Review Incorrect (${res.wrongIds.length} Questions)`,
+      type: 'retry-wrong',
+      questionIds: [...res.wrongIds],
+      shuffleQ: false,
+      shuffleOpt: this.state.settings.shuffleOptions,
+      mode: 'practice',
+      timerEnabled: false
+    });
+  },
+
+  retakeLastResult() {
+    const res = this.lastResult || this.state.history[0];
+    if (!res) return;
+    const qIds = res.itemsSnapshot ? res.itemsSnapshot.map(i => i.qId) : QUESTIONS_DB.filter(q => q.unit === res.unitId).map(q => q.id);
+    this.startSession({
+      title: res.title,
+      type: res.type,
+      unitId: res.unitId,
+      questionIds: qIds,
+      shuffleQ: res.type === 'all',
+      shuffleOpt: this.state.settings.shuffleOptions,
+      mode: res.mode,
+      timerEnabled: this.state.settings.timerEnabled
+    });
+  }
+};
+
+window.addEventListener('DOMContentLoaded', () => {
+  app.init();
+});
+</script>
+</body>
+</html>
